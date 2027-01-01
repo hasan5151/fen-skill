@@ -2,7 +2,7 @@
 
 Bu depo Fen Bilimleri (ortaokul) ve Fizik (lise) dersleri için video, fasikül ve karusel üreten skill'leri taşır. Öncelik sırası: kullanıcının o görevdeki açık isteği > bu dosya > skill'in kendi varsayılanları.
 
-Kurulum: `python kur.py` (ayrıntı `README.md`). Kurulum eksikse `python kur.py --kontrol` neyin eksik olduğunu söyler.
+Kurulum: `python kur.py` (ayrıntı `README.md`). Kurulum eksikse kullanıcıya komut yazdırma: `python kur.py --kontrol` ile eksiği bul, kısaca haber ver ve gereken kurulumu kendin çalıştır (video işleri `kur.py`, hazır stiller `kur.py --stiller`). Fasikül skill'i kendi eksiklerini ilk kullanımda kendisi kurar. Kullanıcıdan yalnızca Python ya da Node.js yoksa ve ElevenLabs anahtarı gerekiyorsa bir şey istenir.
 
 ## Hangi iş, hangi skill
 

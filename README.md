@@ -28,12 +28,12 @@ Mac'te Python ve Node yoksa: `brew install python node`. Sistemle gelen Python 3
 
 `kur.py` Python paketlerini (`.venv`), Node paketlerini (Remotion, ffmpeg) ve altyazı hizalamasında kullanılan çevrimdışı Whisper modelini (yaklaşık 480 MB) kurar. Hepsi bu klasörün içine gelir.
 
-Gerekirse ekler:
+Bu adımı atlasan da olur: Claude'a isteğini yazdığında eksik olanı kendisi kurar, yalnızca ilk iş daha uzun sürer. İsteğe bağlı komutlar:
 
 | Komut | Ne zaman |
 |---|---|
 | `python kur.py --stiller` | `animation-styles` içindeki hazır stilleri doğrudan render edeceksen |
-| `python kur.py --fasikul` | Fasikül ya da karusel üreteceksen (motoru ve LGS kitapçıklarını ev klasörüne kurar) |
+| `python kur.py --fasikul` | Fasikül motorunu ve LGS kitapçıklarını önceden indirmek istersen (yoksa ilk fasikülde kendiliğinden iner) |
 | `python kur.py --kontrol` | Neyin kurulu, neyin eksik olduğunu görmek için |
 
 **Ses anahtarı:** seslendirmeli videolar [ElevenLabs](https://elevenlabs.io) kullanır. Anahtarını `.env` dosyasındaki `ELEVENLABS_KEY=` satırına yaz; bu dosya git'e girmez. Fasikül, karusel ve sessiz animasyonlar anahtarsız çalışır.

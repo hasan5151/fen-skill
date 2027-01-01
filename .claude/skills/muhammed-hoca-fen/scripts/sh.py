@@ -36,11 +36,37 @@ from __future__ import annotations
 import os
 import sys
 
-# Depo içindeyse kur.py'nin kurduğu .venv ile çalış (paketler orada); skill tek başına kopyalandıysa bu satırların etkisi yoktur.
-_VENV = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../..", ".venv", *(("Scripts", "python.exe") if os.name == "nt" else ("bin", "python"))))
-if __name__ == "__main__" and os.path.isfile(_VENV) and not os.environ.get("SH_VENV"):
+# Depo içindeyken paketler depodaki .venv'dedir. İlk kullanımda .venv ve eksik paketler burada kendiliğinden kurulur; ayrıca kurulum komutu gerekmez.
+# Skill tek başına kopyalandıysa (yanında kur.py yoksa) bu bölümün etkisi yoktur.
+_DEPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
+_VENV = os.path.join(_DEPO, ".venv", *(("Scripts", "python.exe") if os.name == "nt" else ("bin", "python")))
+_PAKET = {"sympy": "sympy", "fontTools": "fonttools", "pypdf": "pypdf", "pypdfium2": "pypdfium2", "PIL": "pillow", "certifi": "certifi"}
+
+
+def _hazirla():
+    import importlib
+    import importlib.util
     import subprocess
-    sys.exit(subprocess.call([_VENV, os.path.abspath(__file__), *sys.argv[1:]], env={**os.environ, "SH_VENV": "1"}))
+    if not os.environ.get("SH_VENV"):
+        if not os.path.isfile(_VENV):
+            if not os.path.isfile(os.path.join(_DEPO, "kur.py")):
+                return
+            if sys.version_info < (3, 10):
+                sys.exit(f"Python 3.10+ gerekir (bu: {sys.version.split()[0]})")
+            print("İlk kullanım: Python ortamı kuruluyor (bir kez)", file=sys.stderr, flush=True)
+            if subprocess.call([sys.executable, "-m", "venv", os.path.join(_DEPO, ".venv")], stdout=sys.stderr):
+                sys.exit("Python ortamı kurulamadı.")
+        sys.exit(subprocess.call([_VENV, os.path.abspath(__file__), *sys.argv[1:]], env={**os.environ, "SH_VENV": "1"}))
+    eksik = [p for m, p in _PAKET.items() if importlib.util.find_spec(m) is None]
+    if eksik:
+        print("Eksik Python paketleri kuruluyor (bir kez): " + ", ".join(eksik), file=sys.stderr, flush=True)
+        if subprocess.call([sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "-q", *eksik], stdout=sys.stderr):
+            sys.exit("Paketler kurulamadı; internet bağlantısını denetleyip aynı komutu yeniden çalıştır.")
+        importlib.invalidate_caches()
+
+
+if __name__ == "__main__":
+    _hazirla()
 
 import argparse
 import filecmp

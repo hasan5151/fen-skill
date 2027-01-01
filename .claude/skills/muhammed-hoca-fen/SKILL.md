@@ -29,16 +29,15 @@ Skill tek başına çalışır: motoru, çizim kütüphanesi, doğrulama yardım
 - **Çıkmış soru ikizi:** MEB sorusunun metni, bağlamı ve şekli kopyalanmaz; yalnız düşünme yolu korunur. Kaynağı (yıl, soru no, bağlantı) `kaynaklar.md`'ye ve sorunun `ikiz_kaynak` alanına yazılır. Doğrulanamayan bir kaynak uydurulmaz. 2018 sınavının "Program Dışı" soruları ikiz kaynağı yapılmaz.
 - **Biten işte ara dosyaları temizle** (`sh.py temizle`). Teslim dosyalarını ve `sorular/`, `gorseller/`, `proje.json`, `kaynaklar.md` kaynaklarını bırak.
 
-## Kurulum (bir kez)
+## Kurulum (kendiliğinden)
 
-Windows'ta: Python 3.10+, Node.js 18+.
+Kullanıcıdan kurulum komutu istenmez; eksikler ilk kullanımda iner:
 
-```
-pip install sympy fonttools pypdf pypdfium2 pillow
-python <skill>/scripts/sh.py kur
-```
+- `sh.py`'nin ilk çalışması Python ortamını ve paketleri kurar. İlk komutu tek başına çalıştır (ör. `sh.py arsiv durum`), bitince ötekilere geç.
+- `sh.py arsiv goster` istenen kitapçık bilgisayarda yoksa indirir (`~/sifir-hata-arsiv/`, hepsi yaklaşık 110 MB).
+- İlk `bas`, motoru `~/muhammed-hoca-motor` klasörüne kurar; sonrakiler motor dosyalarını eşitler.
 
-`kur`, motoru `~/muhammed-hoca-motor` klasörüne kopyalar ve `npm install` çalıştırır. LGS sayısal kitapçıkları (`~/sifir-hata-arsiv/lgs/`) ve MEB örnek kitapçıkları (`~/sifir-hata-arsiv/ornek/`) eksikse indirilir. Skill'in arşive yazdığı dosyalar `fen_` önekini taşır. Sonraki her `bas`, skill'deki motor dosyalarını otomatik eşitler.
+Gerekenler: Python 3.10+ ve Node.js 22.12+. Bunlar yoksa kullanıcıya söyle. Kitapçık "İNDİRİLEMEDİ" derse çoğu zaman bağlantı sorunudur: bir kez daha dene, yine inmezse kullanıcıya bildir ve PDF'i iste; çıkmış sorular okunmadan soru yazılmaz. İstenirse hepsi önceden kurulur: `sh.py kur`. Skill'in arşive yazdığı dosyalar `fen_` önekini taşır.
 
 ## İş akışı
 

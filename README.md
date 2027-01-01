@@ -18,8 +18,8 @@ Fen Bilimleri ve lise Fizik dersleri için içerik üreten Claude Code skill'ler
 Gerekenler: [Claude Code](https://claude.com/claude-code), [Python 3.10+](https://www.python.org/downloads/), [Node.js 22.12+](https://nodejs.org), Git. Kâğıt kolaj için ayrıca Edge ya da Chrome.
 
 ```bash
-git clone <bu-deponun-adresi> fen-fizik-skilleri
-cd fen-fizik-skilleri
+git clone https://github.com/hasan5151/fen-skill.git
+cd fen-skill
 python kur.py        # Windows
 python3 kur.py       # Mac ve Linux
 ```

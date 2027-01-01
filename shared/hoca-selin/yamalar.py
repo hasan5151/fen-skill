@@ -174,9 +174,10 @@ def kasi():
     kontrol(k, 'kasi')
 
 def varliklar():
-    """kit.tsx'in içe aktardığı görsel tablosu: webpack dosyayı pakete kendisi koyar, üretimin public/ klasörüne kopya gerekmez"""
-    ds = sorted(p.relative_to(HERE).as_posix() for k in ('poz', 'yama') for p in (HERE / k).iterdir() if p.suffix in ('.png', '.jpg'))
-    sat = ['// yamalar.py üretir, elle düzenlenmez.'] + [f"import v{i} from './{d}';" for i, d in enumerate(ds)]
+    """kit.tsx'in içe aktardığı görsel ve ses tablosu: webpack dosyayı pakete kendisi koyar, üretimin public/ klasörüne kopya gerekmez"""
+    ds = sorted(p.relative_to(HERE).as_posix() for k in ('poz', 'yama', 'katman', 'ses') if (HERE / k).is_dir() for p in (HERE / k).iterdir() if p.suffix in ('.png', '.jpg', '.wav'))
+    assert len({Path(d).stem for d in ds}) == len(ds), 'aynı adlı iki dosya var (tablo anahtarı dosya adıdır)'
+    sat = ['// yamalar.py, katmanlar.py ve sesler.py üretir, elle düzenlenmez.'] + [f"import v{i} from './{d}';" for i, d in enumerate(ds)]
     sat += ['export const V: Record<string, string> = {'] + [f"  '{Path(d).stem}': v{i}," for i, d in enumerate(ds)] + ['};', '']
     (HERE / 'varliklar.ts').write_text('\n'.join(sat), encoding='utf-8')
 

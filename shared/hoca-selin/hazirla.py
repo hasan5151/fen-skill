@@ -1,7 +1,8 @@
 """Hoca + Selin: kaynak/hoca.webp ve kaynak/selin.webp poz sayfalarını (3x2, düz pembe zemin) ayrı şeffaf
-PNG'lere ayırır (poz/), beyaz çıkartma kenarı ekler ve sahnenin nötr keçe dokusunu üretir. Sonra yamalar.py çalıştırılır.
+PNG'lere ayırır (poz/), beyaz çıkartma kenarı ekler ve sahnenin nötr keçe dokusunu üretir. Sonra sırayla yamalar.py ve katmanlar.py çalıştırılır.
   .venv/Scripts/python shared/hoca-selin/hazirla.py [kontrol-sayfasi.png]"""
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 import numpy as np
@@ -11,6 +12,7 @@ POZ = {'hoca': ['anlat', 'parmak', 'dusun', 'kol', 'alkis', 'selam'],
        'selin': ['tamam', 'anlat', 'kafa', 'sok', 'not', 'zipla']}
 HW, UP, BASE, H = 170, 405, 405, 420      # tuval (kaynak px): yarı genişlik, taban çizgisi, yükseklik
 S = 2.4; KENAR = 13                       # büyütme, beyaz kenar (büyütülmüş px)
+LEKE = {('selin', 'anlat'): (480, 495, 514, 606)}      # kenardan uzakta, arada kalmış pembe zemin (tuval px): koltuk altı
 
 def bulanik(x, s):
     n = int(3 * s + 1); k = np.exp(-np.arange(-n, n + 1) ** 2 / (2 * s * s)); k /= k.sum()
@@ -50,36 +52,60 @@ def daire_genislet(a, r):
     c = np.fft.irfft2(np.fft.rfft2(a, s) * np.fft.rfft2(k, s), s)[r:r + a.shape[0], r:r + a.shape[1]]
     return np.clip(c / 6, 0, 1)
 
+def kutu(a, n):
+    """kutu bulanıklığı (ilk iki eksen), yarıçap n"""
+    for e in (0, 1):
+        c = np.cumsum(np.pad(a, [(n + 1, n) if i == e else (0, 0) for i in range(a.ndim)]), e); u = c.shape[e]
+        a = (np.take(c, np.arange(2 * n + 1, u), e) - np.take(c, np.arange(0, u - 2 * n - 1), e)) / (2 * n + 1)
+    return a
+
+def leke(a, ek=None):
+    """Parmak ve saç uçlarında kalan pembe zemin çevredeki ten/saç/kazak rengini alır. Yalnızca saydam zemine yakın piksellere (ve ek kutuya) bakar: ağız içi ve mor kalem uzak kalır."""
+    r, g, b, al = (a[..., k] for k in range(4)); buyut = lambda m, n: np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(n))) > 0
+    yakin = buyut(al < 128, 49)
+    if ek: yakin[ek[1]:ek[3], ek[0]:ek[2]] = True
+    m = buyut(yakin & (al > 5) & (r - g > 32) & (b > g + 2), 5); kaynak = (~m & (al > 245) & (r - b > 25)).astype(float); c, kalan = a.copy(), m.copy()
+    for n in (2, 4, 8, 16):
+        w = kutu(kaynak, n); y = kalan & (w > .06); c[y, :3] = kutu(a[..., :3] * kaynak[..., None], n)[y] / w[y][:, None]; kalan &= ~y
+    return c
+
+def ham(ad, poz):
+    """Pozun kenarsız hâli: 816x1008 RGBA (0-255), beyaz pay yok. katmanlar.py de buradan keser."""
+    i = POZ[ad].index(poz); im = np.asarray(Image.open(HERE / f'kaynak/{ad}.webp').convert('RGB')).astype(float); cx, cy = (i % 3) * 416, (i // 3) * 416
+    f, a = matte(im[cy:cy + 416, cx:cx + 416], (180, 154, 204, 178) if (ad, poz) == ('selin', 'not') else None)
+    ys = np.where((a > .5).sum(1) > 3)[0]; taban = ys.max()
+    if poz == 'zipla': taban, mx = 397, 193                         # havada: diğer pozların taban çizgisi
+    else:
+        xs = np.where((a[taban - 25:taban] > .5).any(0))[0]; mx = (xs.min() + xs.max()) / 2
+    t = np.zeros((H, 2 * HW, 4)); ox, oy = int(round(HW - mx)), BASE - taban
+    for y in range(416):
+        ty = y + oy
+        if 0 <= ty < H:
+            x0, x1 = max(0, -ox), min(416, 2 * HW - ox)
+            t[ty, x0 + ox:x1 + ox, :3] = f[y, x0:x1] * a[y, x0:x1, None]; t[ty, x0 + ox:x1 + ox, 3] = a[y, x0:x1] * 255
+    boy = (int(2 * HW * S), int(H * S))
+    kn = [np.asarray(Image.fromarray(t[..., k].astype(np.float32)).resize(boy, Image.LANCZOS)) for k in range(4)]
+    al = np.clip(kn[3] / 255, 0, 1); al = np.clip((al - .18) / .74, 0, 1)
+    renk = np.stack([np.clip(k / np.maximum(kn[3] / 255, .02), 0, 255) for k in kn[:3]], -1)
+    renk = np.asarray(Image.fromarray(renk.astype(np.uint8)).filter(ImageFilter.UnsharpMask(2.4, 70, 2))).astype(float)
+    return leke(np.dstack([renk, al * 255]), LEKE.get((ad, poz)))
+
+def pay(al):
+    """beyaz çıkartma kenarının örtüsü (0-1)"""
+    dis = daire_genislet((al > .5).astype(float), KENAR)
+    return np.asarray(Image.fromarray((dis * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6))) / 255
+
+BEYAZ = np.array([252, 249, 242.])
+def bir(i):
+    ad, poz = i; a = ham(ad, poz); al = a[..., 3] / 255
+    p = Image.fromarray(np.dstack([a[..., :3] * al[..., None] + BEYAZ * (1 - al[..., None]), np.maximum(pay(al), al) * 255]).round().astype(np.uint8))
+    p.save(HERE / f'poz/{ad}-{poz}.png', optimize=True); return ad, poz, p.resize((340, 420), Image.LANCZOS)
+
 def kes():
     kontrol = Image.new('RGB', (6 * 340, 2 * 420), (120, 160, 140))
-    for j, (ad, pozlar) in enumerate(POZ.items()):
-        im = np.asarray(Image.open(HERE / f'kaynak/{ad}.webp').convert('RGB')).astype(float)
-        for i, poz in enumerate(pozlar):
-            cx, cy = (i % 3) * 416, (i // 3) * 416
-            f, a = matte(im[cy:cy + 416, cx:cx + 416], (180, 154, 204, 178) if (ad, poz) == ('selin', 'not') else None)
-            ys = np.where((a > .5).sum(1) > 3)[0]; taban = ys.max()
-            if poz == 'zipla': taban, mx = 397, 193                         # havada: diğer pozların taban çizgisi
-            else:
-                xs = np.where((a[taban - 25:taban] > .5).any(0))[0]; mx = (xs.min() + xs.max()) / 2
-            t = np.zeros((H, 2 * HW, 4)); ox, oy = int(round(HW - mx)), BASE - taban
-            for y in range(416):
-                ty = y + oy
-                if 0 <= ty < H:
-                    x0, x1 = max(0, -ox), min(416, 2 * HW - ox)
-                    t[ty, x0 + ox:x1 + ox, :3] = f[y, x0:x1] * a[y, x0:x1, None]; t[ty, x0 + ox:x1 + ox, 3] = a[y, x0:x1] * 255
-            boy = (int(2 * HW * S), int(H * S))
-            kn = [np.asarray(Image.fromarray(t[..., k].astype(np.float32)).resize(boy, Image.LANCZOS)) for k in range(4)]
-            al = np.clip(kn[3] / 255, 0, 1); al = np.clip((al - .18) / .74, 0, 1)
-            renk = np.stack([np.clip(k / np.maximum(kn[3] / 255, .02), 0, 255) for k in kn[:3]], -1)
-            renk = np.asarray(Image.fromarray(renk.astype(np.uint8)).filter(ImageFilter.UnsharpMask(2.4, 70, 2))).astype(float)
-            dis = daire_genislet((al > .5).astype(float), KENAR)
-            dis = np.asarray(Image.fromarray((dis * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6))) / 255
-            beyaz = np.array([252, 249, 242.])
-            out = np.dstack([renk * al[..., None] + beyaz * (1 - al[..., None]), np.maximum(dis, al) * 255]).round().astype(np.uint8)
-            p = Image.fromarray(out)
-            p.save(HERE / f'poz/{ad}-{poz}.png', optimize=True)
-            m = p.resize((340, 420), Image.LANCZOS); kontrol.paste(m, (i * 340, j * 420), m)
-            print(ad, poz, 'taban', int(taban), 'merkez', round(float(mx)))
+    with ProcessPoolExecutor(6) as ex:
+        for n, (ad, poz, m) in enumerate(ex.map(bir, [(ad, poz) for ad, ps in POZ.items() for poz in ps])):
+            kontrol.paste(m, (n % 6 * 340, n // 6 * 420), m); print(ad, poz)
     if len(sys.argv) > 1: kontrol.save(sys.argv[1])
 
 def kece():

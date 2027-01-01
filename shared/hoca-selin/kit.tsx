@@ -1,14 +1,16 @@
 import { sharedFont } from '../fonts/fonts';
 import React from 'react';
-import { AbsoluteFill, Img, cancelRender, continueRender, delayRender } from 'remotion';
+import { AbsoluteFill, Audio, Img, Sequence, cancelRender, continueRender, delayRender, useVideoConfig } from 'remotion';
 import { V } from './varliklar';
 import yer from './agiz.json';
 import gozYer from './goz.json';
+import K from './katman.json';
 import { clamp, lerp, lin, pop, q } from '../remotion/art';
 import { ID } from '../remotion/opener';
 
 /** Hoca + Selin keçe sınıf kiti (skill: .claude/skills/hoca-selin). Karakterler hazır pozlardır (kaynak/*.webp → hazirla.py),
- *  kodla karakter çizilmez. Keçe dünya SVG; doku tek nötr görselin 'overlay' binmesi. Karakter hareketi saniyede 15 adım (stop-motion hissi).
+ *  kodla karakter çizilmez; el, kol, baş ve bakış pozdan ayrılmış katmanlardır (katmanlar.py) ve kendiliğinden oynar.
+ *  Keçe dünya SVG; doku tek nötr görselin 'overlay' binmesi. Karakter hareketi saniyede 15 adım (stop-motion hissi).
  *  KAMERA SABİTTİR: yakınlaşma/kaydırma eklenmez; hareket tahtada ve karakterlerdedir. */
 
 const h = delayRender('fonts');
@@ -20,6 +22,7 @@ export const R = { duvar: '#C6BAE6', supur: '#8E7CC3', zemin: '#E58A6B', zemin2:
   beyaz: '#FBF7EC', sari: '#FFD23F', turuncu: '#FF9F5A', yesil: '#6FE3A5', mercan: '#FF6B5E', mavi: '#8FC7FF', plaka: '#1B2446' };
 export const DIS = 'Display, Impact, sans-serif';
 const KEC = V.kece;
+const k15 = (g: number) => Math.floor(g * 15 + 1e-6) / 15;
 
 let ctx: CanvasRenderingContext2D | null = null;
 export const en = (s: string, size: number) => { ctx = ctx ?? document.createElement('canvas').getContext('2d')!; ctx.font = `400 ${size}px Display`; return ctx.measureText(s).width; };
@@ -76,16 +79,26 @@ export const Dugme = ({ x, y }: { x: number; y: number }) => <g transform={`tran
   {[[-6, -6], [6, -6], [-6, 6], [6, 6]].map(([a, b], i) => <circle key={i} cx={a} cy={b} r={3.4} fill="#7d241f" />)}
 </g>;
 
-export const Oda = () => <g>
+const BAYRAK: [number, number, string, number][] = [[70, 58, R.mercan, 8], [210, 88, R.sari, 7], [352, 96, '#5CBFA5', 0], [500, 78, R.mercan, -7], [650, 52, R.sari, -8], [800, 42, '#5CBFA5', -4], [950, 40, R.mercan, 0]];
+/** Sınıf. Bayraklar hafifçe sallanır, doğru cevapta (zip) kısa süre canlanır. */
+export const Oda = ({ g: gg = 0, zip }: { g?: number; zip?: number }) => { const g = k15(gg), u = zip === undefined ? -1 : g - zip, cos = u > 0 ? Math.min(1, u / .2) * Math.exp(-1.6 * u) : 0; return <g>
   <rect x={-400} y={-400} width={1880} height={1920} fill={R.duvar} />
   {/* bayrak ipi */}
   <path d="M-20 26 Q270 128 540 70 T1100 30" fill="none" stroke={R.supur} strokeWidth={7} />
-  {[[70, 58, R.mercan], [210, 88, R.sari], [352, 96, '#5CBFA5'], [500, 78, R.mercan], [650, 52, R.sari], [800, 42, '#5CBFA5'], [950, 40, R.mercan]].map(([x, y, c], i) =>
-    <g key={i} transform={`translate(${x} ${y}) rotate(${[8, 7, 0, -7, -8, -4, 0][i]})`}><path d="M-38 6 L46 6 L4 88 Z" fill="#1a1030" opacity={.22} /><path d="M-42 0 L42 0 L0 80 Z" fill={c as string} /><path d="M-30 7 L30 7 L0 64 Z" fill="none" stroke={R.dikis} strokeOpacity={.7} strokeWidth={3} strokeDasharray="10 8" /></g>)}
+  {BAYRAK.map(([x, y, c, r], i) =>
+    <g key={i} transform={`translate(${x} ${y}) rotate(${r + 3.2 * Math.sin(g * 2.1 + i * .9) + cos * 10 * Math.sin(u * 7 + i * .9)})`}><path d="M-38 6 L46 6 L4 88 Z" fill="#1a1030" opacity={.22} /><path d="M-42 0 L42 0 L0 80 Z" fill={c} /><path d="M-30 7 L30 7 L0 64 Z" fill="none" stroke={R.dikis} strokeOpacity={.7} strokeWidth={3} strokeDasharray="10 8" /></g>)}
   <rect x={-400} y={1500} width={1880} height={900} fill={R.zemin} />
   {[1610, 1740, 1890].map((y, i) => <line key={y} x1={-400} x2={1480} y1={y} y2={y} stroke={R.dikis} strokeOpacity={.4} strokeWidth={4} strokeDasharray={`${20 + i * 6} ${15 + i * 4}`} />)}
   <rect x={-400} y={1478} width={1880} height={40} fill={R.supur} /><line x1={-400} x2={1480} y1={1498} y2={1498} stroke={R.dikis} strokeOpacity={.6} strokeWidth={3.5} strokeDasharray="15 11" />
-</g>;
+</g>; };
+const rs = (n: number) => { const s = Math.sin(n * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); };
+/** Keçe konfeti: t anında tahtanın arkasından dökülür, yere konup kalır. Tahtanın ve karakterlerin arkasındadır, yazıya değmez. */
+const Konfeti = ({ g: gg, t }: { g: number; t: number }) => { const g = k15(gg); return <g>{Array.from({ length: 30 }, (_, i) => {
+  const u = g - t - rs(i) * .5; if (u <= 0) return null;
+  const y1 = 1560 + rs(i + 40) * 290, p = clamp(u * (620 + rs(i + 80) * 260) / (y1 - 800)), x = 70 + rs(i + 120) * 940 + Math.sin(u * 5 + i) * 26 * (1 - p), b = 15 + rs(i + 160) * 9, c = [R.mercan, R.sari, '#5CBFA5', R.supur, R.beyaz][i % 5];
+  const sek = (ek: object) => i % 3 === 0 ? <path d={`M${-b} ${-b * .8} L${b} ${-b * .8} L0 ${b} Z`} {...ek} /> : i % 3 === 1 ? <circle r={b * .85} {...ek} /> : <rect x={-b} y={-b * .6} width={b * 2} height={b * 1.2} rx={5} {...ek} />;
+  return <g key={i} transform={`translate(${x} ${800 + (y1 - 800) * p}) rotate(${(1 - p) * u * (rs(i + 200) - .5) * 700 + i * 47}) scale(${p >= 1 ? 1 : .55 + .45 * Math.abs(Math.cos(u * 6 + i))} 1)`}>
+    {sek({ fill: '#1a1030', opacity: .25, transform: 'translate(3 5)' })}{sek({ fill: c })}{i % 3 === 1 && <circle r={b * .5} fill="none" stroke={R.dikis} strokeOpacity={.7} strokeWidth={2.5} strokeDasharray="5 4" />}</g>; })}</g>; };
 export const B = { x: 60, y: 150, w: 960, h: 850 };
 export const Tahta = ({ children, h = B.h }: { children?: React.ReactNode; h?: number }) => <g>
   <rect x={B.x + 8} y={B.y + 20} width={B.w} height={h} rx={44} fill="#1a1030" opacity={.32} />
@@ -140,22 +153,41 @@ export const agizlar = (mouth: { v: number[] }, satirlar: Satir[], data: Veri, f
   return { hoca: r?.kim === 'hoca' ? v : 0, selin: r?.kim === 'selin' ? v : 0 };
 };
 
+/** Replik aralıkları (sn): bakış, el ve baş hareketleri bunlardan çıkar. son = repliğin son öbeğinin başı (tek öbekse repliğin başı). */
+export type Replik = { kim: Kim; a: number; b: number; son: number };
+const replikler = (satirlar: Satir[], data: Veri): Replik[] => satirlar.map(r => {
+  const o = data.phrases.filter(p => p.w[0] >= r.ilk && p.w[0] <= r.son); return { kim: r.kim, a: data.W[r.ilk], b: data.WE[r.son], son: o.length > 1 ? o[o.length - 1].s : data.W[r.ilk] }; });
+
 /* ---------- karakterler ---------- */
-export type Poz = [number, string];
+/** Bakış: 'on' = pozun kendi bakışı (izleyiciye), 'es' = karşısındaki kişiye, 'tahta' = yukarı, tahtaya. */
+export type Bakis = 'on' | 'es' | 'tahta';
+/** [başlangıç sn, poz, ek?]. Hareketler kendiliğinden gelir, ek yalnızca yönlendirir: bak bakışı sabitler; salla: Hoca'nın parmağı "yok yok" der.
+ *  Aynı poz art arda yazılırsa poz yeniden kurulmaz, yalnızca ek değişir: [W[8], 'parmak'], [W[12], 'parmak', { salla: true }], [W[15], 'parmak']. */
+export type Poz = [number, string, { bak?: Bakis; salla?: boolean }?];
 const KW = 816, KH = 1008, TABAN = 972; // hazirla.py tuvali: 340x420 x 2.4, taban 405
-/** Ağız kademesi: gerçek sesin zarfından 0..3 (agiz.py yamaları). Yaması olmayan kademe pozun kendisidir. */
+type Kutu = { x: number; y: number; w: number; h: number };
+const Yama = ({ ad, p = { x: 0, y: 0, w: KW, h: KH } }: { ad: string; p?: Kutu }) => <Img src={V[ad]} style={{ position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h }} />;
+/** Ağız kademesi: gerçek sesin zarfından 0..3 (yamalar.py). Yaması olmayan kademe pozun kendisidir. */
 const Agiz = ({ ad, ses }: { ad: string; ses?: number }) => {
-  const p = (yer as Record<string, { x: number; y: number; w: number; h: number; ilk: number; son: number }>)[ad];
+  const p = (yer as Record<string, Kutu & { ilk: number; son: number }>)[ad];
   if (ses === undefined || !p) return null;
   const n = ses < .1 ? 0 : ses < .38 ? 1 : ses < .7 ? 2 : 3;
-  return n < p.ilk || n > p.son ? null : <Img src={V[`${ad}-${n}`]} style={{ position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h }} />;
+  return n < p.ilk || n > p.son ? null : <Yama ad={`${ad}-${n}`} p={p} />;
 };
 /** Göz kırpma: 2,6-4 sn'de bir, yarı → kapalı → yarı (~0,27 sn); zaman tohumlu, iki karakter aynı anda kırpmaz. */
 const Goz = ({ ad, kim, g }: { ad: string; kim: string; g: number }) => {
-  const p = (gozYer as Record<string, { x: number; y: number; w: number; h: number }>)[ad]; if (!p) return null;
+  const p = (gozYer as Record<string, Kutu>)[ad]; if (!p) return null;
   const per = kim === 'hoca' ? 3.3 : 2.7, t = g + (kim === 'hoca' ? 1.1 : 2.0), n = Math.floor(t / per), s = Math.sin(n * 91.7 + per * 47.3) * 24634.63;
   const u = Math.floor((t - n * per - (s - Math.floor(s)) * (per - 1)) * 15 + 1e-6), k = u === 0 || u === 3 ? 1 : u === 1 || u === 2 ? 2 : 0;
-  return k ? <Img src={V[`${ad}-goz${k}`]} style={{ position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h }} /> : null;
+  return k ? <Yama ad={`${ad}-goz${k}`} p={p} /> : null;
+};
+const Bak = ({ ad, yon }: { ad: string; yon: Bakis }) => { const p = (K.bak as Record<string, Kutu>)[ad]; return p && yon !== 'on' ? <Yama ad={`${ad}-${yon}`} p={p} /> : null; };
+/** Kendiliğinden bakış: dinleyen konuşana bakar; Selin hesaplarken tahtaya, sonucu (repliğin son öbeği) söylerken Hoca'ya bakar; Hoca anlatırken izleyiciye döner. */
+const bakis = (kim: Kim, poz: string, g: number, konusma: Replik[]): Bakis => {
+  const r = konusma.filter(r => g >= r.a - .1).pop();
+  if (kim === 'hoca') return poz !== 'selam' && (r?.kim === 'selin' || ['alkis', 'kol', 'suphe', 'dusun'].includes(poz)) ? 'es' : 'on';
+  if (poz === 'anlat') return r?.kim === 'selin' && g < r.son - .05 ? 'tahta' : 'es';
+  return poz === 'tamam' && r?.kim === 'selin' ? 'es' : 'on';
 };
 /** Baş kaşıma: el bilekten saçın içine doğru gidip gelir (kaşı, kaşı, dur). */
 const kasima = (g: number) => (g % 1.5 < 1.05 ? 1 : 0);
@@ -172,24 +204,54 @@ const Kalem = ({ g }: { g: number }) => {
     <Img src={V['not-el']} style={{ ...st, transformOrigin: '32px 116px', transform: `translate(${dx}px, ${dy}px) rotate(${r}deg)` }} />
     <Img src={V['not-defter']} style={st} /></>;
 };
-export const Kar = ({ kim, pozlar, g: gg, x: x0, y, boy, ayna, zip, ses }: { kim: Kim; pozlar: Poz[]; g: number; x: number; y: number; boy: number; ayna?: boolean; zip?: number; /** gerçek sesin zarfı 0..1; verilmezse ağız pozdaki gibi kalır */ ses?: number }) => {
-  const g = Math.floor(gg * 15 + 1e-6) / 15;
+/** Hareketli pozun parçaları (katmanlar.py). Önce bütün beyaz paylar, sonra bütün renkler: dikiş yerinde çıkartma kenarı doğru kalır. ic = parçayla birlikte dönen yüz. */
+type Parca = { ad: string; m?: number[]; r?: number; dx?: number; dy?: number; ic?: React.ReactNode };
+const Parcalar = ({ list }: { list: Parca[] }) => <>{['-kenar', ''].map(ek => list.map(({ ad, m = [0, 0], r = 0, dx = 0, dy = 0, ic }) =>
+  <div key={ad + ek} style={{ position: 'absolute', left: 0, top: 0, width: KW, height: KH, transformOrigin: `${m[0]}px ${m[1]}px`, transform: `translate(${dx}px, ${dy}px) rotate(${r}deg)` }}><Yama ad={ad + ek} />{!ek && ic}</div>))}</>;
+/** Alkış dört adımda bir kapanır; aynı hesap sesi de yerleştirir (Sesler). */
+const alkisIlk = (t0: number) => Math.ceil(t0 * 15 - 1e-6), ALKIS = [21, 11, -3, 10], KAPALI = 2;
+/** Hoca dinlerken (kol) başıyla onaylar: Selin'in repliğinin sonunda, uzun replikte arada da. */
+const onay = (g: number, konusma: Replik[]) => {
+  let n = 0; for (const r of konusma) if (r.kim === 'selin') { let t = r.b - .35; do { const u = (g - t) / .62; if (u > 0 && u < 1) n += Math.sin(u * Math.PI * 2) ** 2 * (1 - u * .35); t -= 2.1; } while (t > r.a + .3); }
+  return n;
+};
+type An = { poz: string; /** pozun kurulduğu an */ t0: number; /** ekin başladığı an */ t1: number; ek?: Poz[2]; /** videonun ilk pozu: kurulma hareketi yok */ ilk: boolean };
+const simdi = (pozlar: Poz[], g: number, zip = 1e9): An => {
   let i = 0; while (i + 1 < pozlar.length && g >= pozlar[i + 1][0]) i++;
-  const [t0, poz] = pozlar[i], dt = g - t0, k = boy / 900;
+  let j = i; while (j > 0 && pozlar[j - 1][1] === pozlar[i][1]) j--;
+  const [t1, poz, ek] = pozlar[i], t0 = pozlar[j][0], yer = zip + .6;
+  if (poz === 'zipla' && g >= yer) return { poz: 'tamam', t0: yer, t1: yer, ilk: false };                                  // yere inince havada kalmaz
+  return { poz, t0: poz === 'tamam' && pozlar[j - 1]?.[1] === 'zipla' ? Math.min(t0, yer) : t0, t1, ek, ilk: j === 0 };
+};
+/** Karakterin gövdesi + yüzü. Yeni katmanlı poz: katmanlar.py'ye noktaları, buraya hareketi eklenir. */
+const Govde = ({ kim, an: { poz, t0, t1, ek, ilk }, g, ses, konusma }: { kim: Kim; an: An; g: number; ses?: number; konusma: Replik[] }) => {
+  const ad = `${kim}-${poz}`, dt = g - t0, m = (K.kol as Record<string, number[]>)[ad], yon = ek?.bak ?? bakis(kim, poz, g, konusma);
+  const soz = Math.max(0, ...konusma.filter(r => r.kim === kim).map(r => clamp((g - r.a + .1) / .25) * clamp((r.b + .3 - g) / .3)));   // konuşuyor mu: replik boyunca 1, başta ve sonda yumuşar
+  const kur = (a: number) => ilk ? 0 : a * Math.exp(-7 * dt) * Math.cos(10 * dt);                                          // poza girerken el aşağıdan savrulup durur
+  const yuz = (y: string) => <><Agiz ad={y} ses={ses} /><Bak ad={y} yon={yon} />{poz === 'not' && <Kalem g={g} />}{poz === 'kafa' && <Kasi g={g} />}<Goz ad={y} kim={kim} g={g} /></>;  // göz en üstte: kaşıma katmanı sol göze kadar uzanır
+  if (ad === 'hoca-kol') { const n = onay(g, konusma); return <Parcalar list={[{ ad: 'hoca-kol-govde' }, { ad: 'hoca-alkis-bas', m: [400, 330], dx: -6, dy: 1 + n * 8, r: -3.2 * (ilk ? 1 : clamp(dt / .4)) - n * 3.5, ic: yuz('hoca-alkis') }]} />; }
+  if (ad === 'hoca-suphe') { const s = Math.sin(dt * 2.4); return <Parcalar list={[{ ad: 'hoca-kol-govde' }, { ad: 'hoca-kol-bas', m: [400, 330], dx: s * 3, r: s * 2.4, ic: yuz('hoca-kol') }]} />; }
+  if (ad === 'hoca-alkis') { const a = ALKIS[Math.max(0, Math.round(g * 15) - alkisIlk(t0)) % 4], r = Math.max(0, a) * .38;
+    return <><Parcalar list={[{ ad: `${ad}-govde` }, { ad: `${ad}-sag`, m: [505, 490], dx: a, dy: 1, r: -r }, { ad: `${ad}-sol`, m: [325, 490], dx: -a, dy: 1, r }]} />{yuz(ad)}</>; }
+  const aci = poz === 'selam' ? 13 * Math.sin(dt * 11) * clamp(dt / .15)
+    : poz === 'parmak' ? (ek?.salla ? 11 * Math.sin((g - t1) * 12) : 1.5 * Math.sin(g * 5) + soz * 2 * Math.sin(g * 7.3)) + kur(-9)
+      : poz === 'tamam' ? 1.4 * Math.sin(g * 2.6) + soz * 2.5 * Math.sin(g * 6.5) + kur(-14)
+        : 1.3 * Math.sin(g * 1.9) + soz * (6 * Math.sin(g * 4.7) + 2.5 * Math.sin(g * 8.1 + 1)) + kur(-12);                // anlat: konuşurken el eşlik eder
+  return <>{m ? <Parcalar list={[{ ad: `${ad}-govde` }, { ad: `${ad}-onkol`, m, r: aci }]} /> : <Yama ad={ad} />}{yuz(ad)}</>;
+};
+export const Kar = ({ kim, pozlar, g: gg, x: x0, y, boy, ayna, zip, ses, konusma = [] }: { kim: Kim; pozlar: Poz[]; g: number; x: number; y: number; boy: number; ayna?: boolean; zip?: number; /** gerçek sesin zarfı 0..1; verilmezse ağız pozdaki gibi kalır */ ses?: number; konusma?: Replik[] }) => {
+  const g = k15(gg), an = simdi(pozlar, g, zip), { poz } = an, dt = g - an.t0, k = boy / 900;
   const x = x0 - (poz === 'zipla' ? boy * .055 : 0);                                // açılan kol ekran kenarına değmesin
-  const ez = i === 0 ? 0 : -0.13 * Math.exp(-7 * dt) * Math.cos(20 * dt);           // poz değişince ezilip toparlanma
+  const cok = zip !== undefined && g >= zip - .2 && g < zip ? .085 * Math.sin((g - zip + .2) / .2 * Math.PI / 2) : 0;      // zıplamadan önce çöker
+  const ez = (an.ilk ? 0 : -0.13 * Math.exp(-7 * dt) * Math.cos(20 * dt)) - cok;    // poz değişince ezilip toparlanma
   const nef = Math.sin(g * 2.3 + (ayna ? 0 : 1.7)) * 0.006, kon = (ses ?? 0) > .08 ? Math.abs(Math.sin(g * 8.5)) * .5 : 0;
   const rot = Math.sin(g * 1.5 + (ayna ? 0 : 2)) * 0.7 + (kon ? Math.sin(g * 8.5) * 1.1 : 0) + (poz === 'kafa' ? kasima(g) * Math.sin(g * 19) * .5 : 0);
-  const zp = zip === undefined ? 0 : clamp((g - zip) / 0.62), hava = zip !== undefined && zp < 1 ? Math.sin(zp * Math.PI) * 85 : 0;
+  const zp = zip === undefined ? 0 : clamp((g - zip) / 0.62), hava = zip !== undefined && zp < 1 ? Math.sin(zp * Math.PI) * 95 : 0;
   return <>
     <div style={{ position: 'absolute', left: x - boy * .2, top: y - boy * .035, width: boy * .4, height: boy * .07, borderRadius: '50%', background: '#3a1420', opacity: .34 * (1 - hava / 260), filter: 'blur(9px)', transform: `scale(${1 - hava / 400})` }} />
     <div style={{ position: 'absolute', width: KW, height: KH, left: x - KW / 2, top: y - TABAN, transformOrigin: `${KW / 2}px ${TABAN}px`,
       transform: `translateY(${-hava - kon * 7}px) rotate(${rot}deg) scale(${k * (1 - ez * .6) * (ayna ? -1 : 1)}, ${k * (1 + ez + nef)})`, filter: 'drop-shadow(0px 9px 7px rgba(35,14,40,.38))' }}>
-      <Img src={V[`${kim}-${poz}`]} style={{ position: 'absolute', left: 0, top: 0, width: KW, height: KH }} />
-      <Agiz ad={`${kim}-${poz}`} ses={ses} />
-      {poz === 'not' && <Kalem g={g} />}
-      {poz === 'kafa' && <Kasi g={g} />}
-      <Goz ad={`${kim}-${poz}`} kim={kim} g={g} />{/* en üstte: kaşıma katmanı sol göze kadar uzanır */}
+      <Govde kim={kim} an={an} g={g} ses={ses} konusma={konusma} />
     </div>
   </>;
 };
@@ -216,11 +278,25 @@ export const BaslikKok = ({ g, text }: { g: number; text: string }) => {
     return <rect key={r.index} x={a} y={t.baselineY - m.actualBoundingBoxAscent} width={b - a} height={kal} fill={ID.colors.title} />; })}</g>;
 };
 
-/** Bütün sahne: oda + tahta (`tahta` = tahtadaki SVG) + doku + iki karakter + balon. Pozlar [başlangıç sn, poz] listesidir. */
-export const Sahne = ({ g, tahta, hoca, selin, ses, zip, data, satirlar }: { g: number; tahta: React.ReactNode; hoca: Poz[]; selin: Poz[]; ses: { hoca: number; selin: number }; zip?: number; data: Veri; satirlar: Satir[] }) =>
-  <AbsoluteFill style={{ background: R.duvar }}>
-    <Kagit><Oda /><Tahta h={YER.tahtaH}>{tahta}</Tahta></Kagit><Doku />
-    <Kar kim="hoca" ayna g={g} {...YER.hoca} ses={ses.hoca} pozlar={hoca} />
-    <Kar kim="selin" g={g} {...YER.selin} ses={ses.selin} zip={zip} pozlar={selin} />
+/** Kısık efektler (sesler.py): alkışta eller kapandıkça, doğru cevapta (zip) parıltı, pit anlarında pıt. Konuşmanın altında kalır. */
+const Sesler = ({ hoca, zip, pit }: { hoca: Poz[]; zip?: number; pit: number[] }) => {
+  const { fps, durationInFrames } = useVideoConfig(), l = pit.map(s => ({ ad: 'pit', s, v: .2 }));
+  if (zip !== undefined) l.push({ ad: 'parilti', s: zip + .02, v: .145 });
+  hoca.forEach(([t0, poz], i) => { if (poz !== 'alkis' || hoca[i - 1]?.[1] === 'alkis') return;
+    const bit = hoca.slice(i).find(p => p[1] !== 'alkis')?.[0] ?? durationInFrames / fps;
+    for (let k = alkisIlk(t0) + KAPALI, n = 0; k / 15 < bit - .05; k += 4, n++) l.push({ ad: `alkis${n % 3 + 1}`, s: k / 15, v: .12 + .045 * rs(k) }); });
+  return <>{l.map(({ ad, s, v }, i) => <Sequence key={i} from={Math.max(0, Math.round(s * fps))} layout="none"><Audio src={V[ad]} volume={v} /></Sequence>)}</>;
+};
+
+/** Bütün sahne: oda + tahta (`tahta` = tahtadaki SVG) + doku + iki karakter + balon + kısık efektler. Pozlar [başlangıç sn, poz, ek?] listesidir.
+ *  zip = doğru cevap anı: Selin çöker, zıplar, inince 'tamam' olur; konfeti dökülür, parıltı duyulur. pit = tahtaya bir şey konan anlar (sn). */
+export const Sahne = ({ g, tahta, hoca, selin, ses, zip, pit = [], data, satirlar }: { g: number; tahta: React.ReactNode; hoca: Poz[]; selin: Poz[]; ses: { hoca: number; selin: number }; zip?: number; pit?: number[]; data: Veri; satirlar: Satir[] }) => {
+  const konusma = replikler(satirlar, data);
+  return <AbsoluteFill style={{ background: R.duvar }}>
+    <Kagit><Oda g={g} zip={zip} />{zip !== undefined && <Konfeti g={g} t={zip + .04} />}<Tahta h={YER.tahtaH}>{tahta}</Tahta></Kagit><Doku />
+    <Kar kim="hoca" ayna g={g} {...YER.hoca} ses={ses.hoca} pozlar={hoca} konusma={konusma} />
+    <Kar kim="selin" g={g} {...YER.selin} ses={ses.selin} zip={zip} pozlar={selin} konusma={konusma} />
     <Kagit><Balon g={g} data={data} satirlar={satirlar} /></Kagit>
+    <Sesler hoca={hoca} zip={zip} pit={pit} />
   </AbsoluteFill>;
+};

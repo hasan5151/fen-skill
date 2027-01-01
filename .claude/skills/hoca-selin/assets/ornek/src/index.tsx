@@ -18,7 +18,7 @@ const Reel = () => {
         <Ifade x={540} y={430} size={104} g={g} par={[{ s: 'Dünya:', c: R.mavi }, { s: '42 kg' }]} />
         <Ifade x={540} y={640} size={104} g={g} par={[{ s: 'Ay:', c: R.sari }, g < uc ? { s: '? kg' } : { s: '7 kg', c: R.turuncu, t: uc }]} />
       </>}
-      hoca={[[0, 'kol'], [uc, 'dusun'], [W[7] - .1, 'parmak'], [W[10] - .1, 'anlat']]}
+      hoca={[[0, 'suphe'], [uc, 'dusun'], [W[7] - .1, 'parmak'], [W[10] - .1, 'anlat']]}
       selin={[[0, 'kafa'], [W[0] - .1, 'anlat'], [uc, 'tamam'], [W[7], 'kafa'], [W[11], 'not']]} />
   </AbsoluteFill>;
 };

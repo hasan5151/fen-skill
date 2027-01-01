@@ -1,6 +1,6 @@
 ---
 name: hoca-selin
-description: Hoca ve Selin'in keçe sınıfta tahta başında konuştuğu 9:16 fen ya da fizik dersi videosu üretir; hazır 3B görünümlü pozlar, iki ses (Hoca = Liam, Selin = Jessica), gerçek sesten ağız, göz kırpma, not alma, konuşma balonu altyazı, sabit kamera. Kullanıcı "Hoca ve Selin", "hoca-selin", "Selin'li video", "keçe sınıf", "hoca öğrenci konuşması" dediğinde ya da bir soruyu veya kavram yanılgısını öğretmen-öğrenci diyaloğuyla anlatmak istediğinde kullanılır.
+description: Hoca ve Selin'in keçe sınıfta tahta başında konuştuğu 9:16 fen ya da fizik dersi videosu üretir; hazır 3B görünümlü pozlar, iki ses (Hoca = Liam, Selin = Jessica), gerçek sesten ağız, konuşurken oynayan eller, birbirine ve tahtaya bakan gözler, alkış, not alma, konuşma balonu altyazı, sabit kamera. Kullanıcı "Hoca ve Selin", "hoca-selin", "Selin'li video", "keçe sınıf", "hoca öğrenci konuşması" dediğinde ya da bir soruyu veya kavram yanılgısını öğretmen-öğrenci diyaloğuyla anlatmak istediğinde kullanılır.
 ---
 
 # Hoca + Selin (keçe sınıfta diyalog)
@@ -22,7 +22,8 @@ Bu bir görünüm + konuşma skill'idir: kurallar `AGENTS.md` ve `instagram-reel
 ```
 shared/hoca-selin/kit.tsx        Sahne (bütün kare), Tahta, Ifade (eşitlik satırı), Harf, Serit, Carpi, Dugme, Balon, Kar, agizlar, YER, R (renkler)
 shared/hoca-selin/poz, yama      poz PNG'leri + ağız/göz/kalem/kaşıma yamaları
-shared/hoca-selin/kaynak         poz sayfaları; hazirla.py → poz/, yamalar.py → yama/ (yalnızca poz değişirse çalıştırılır)
+shared/hoca-selin/katman, ses    hareketli kol, el ve baş katmanları + bakış yamaları; kodla üretilen kısık efektler (alkış, pıt, parıltı)
+shared/hoca-selin/kaynak         poz sayfaları. Yalnızca poz değişirse, bu sırayla: hazirla.py → poz/, yamalar.py → yama/, katmanlar.py → katman/ (sesler.py → ses/ ayrıdır)
 shared/pipeline/diyalog.py       iki sesli anlatım: `voice` ve `align` adımlarının yerine geçer
 .claude/skills/hoca-selin/assets/ornek/   çalışan kalıp: production.json, shots.json, src/index.tsx, work/narration.txt
 ```
@@ -30,13 +31,19 @@ shared/pipeline/diyalog.py       iki sesli anlatım: `voice` ve `align` adımlar
 | Kim | Pozlar | Ne zaman |
 |---|---|---|
 | hoca | `anlat` `parmak` | anlatırken; soru sorarken, önemli yerde |
-| hoca | `dusun` `kol` | Selin'i dinlerken; beklerken |
-| hoca | `alkis` `selam` | doğru cevapta; kapanışta |
+| hoca | `kol` | Selin **doğru yoldayken** dinler: gülümser, repliğin sonunda başıyla onaylar |
+| hoca | `suphe` `dusun` | Selin yanılırken ya da düşünürken: kuşkulu yüz, onay yok |
+| hoca | `alkis` `selam` | doğru cevapta (eller çırpar, sesi duyulur); kapanışta (el sallar) |
 | selin | `anlat` `tamam` | cevap verirken; emin olunca |
 | selin | `kafa` `not` | düşünürken; Hoca anlatırken (kalem yazar) |
 | selin | `sok` `zipla` | hatasını görünce; doğruyu bulunca (`zip` ile) |
 
-Ağız, göz kırpma, kalem ve kaşıma kendiliğinden çalışır; çekim kodu yalnızca pozu ve zamanını verir.
+**Kendiliğinden çalışır**, çekim kodu yalnızca pozu ve zamanını verir: ağız, göz kırpma, kalem, kaşıma; konuşurken el; bakış (dinleyen konuşana, Selin hesaplarken tahtaya, sonucu söylerken Hoca'ya); alkış ve sesi; sallanan bayraklar.
+
+**İstenirse yönlendirilir:**
+- `zip={W[n]}` doğru cevap anıdır: Selin çöker, zıplar, inince kendiliğinden `tamam` olur; konfeti dökülür, parıltı duyulur. Yanlış cevapta kullanılmaz. Selin'in listesinde aynı ana `zipla` yazılır.
+- `pit={[W[n], …]}` tahtaya bir şey konduğu anlarda kısık "pıt"; videoda 3–5 kez yeter.
+- Pozun üçüncü değeri: `[W[n], 'parmak', { salla: true }]` parmak "yok yok" der; `[W[n], 'anlat', { bak: 'tahta' }]` bakışı sabitler (`'on'` izleyici, `'es'` karşısındaki, `'tahta'`). Aynı pozu yeniden yazmak pozu baştan kurmaz, yalnızca eki değiştirir.
 
 ## Akış
 
@@ -62,7 +69,7 @@ Ağız, göz kırpma, kalem ve kaşıma kendiliğinden çalışır; çekim kodu 
    - `Ifade` parçaları: `{ s: 'G' }, { s: '=' }, { s: 'm·g', t: W[12] }`. Sonradan gelecek parçayı listeye baştan koy, `t` ver: yeri ayrılır, satır kaymaz. Kök `{ s: '3', kok: true }`, bitişik `bit: true`, üs `{ s: '10', us: '−4' }` (gerçek eksi `−`). `harf` karakter karakter renk verir.
    - Tahtada formülden çok **olay** çiz: terazi, dinamometre, kuvvet oku, grafik. Kazanım formülü dışlıyorsa (8. sınıf) tahtaya da yazma.
    - Yazı alanı x 125–955, y 215–765. Ana ifade 100–150 px, etiket ≥ 42 px.
-   - Yanlış cevap turuncu ve `Carpi` ile çizilir, doğru cevap yeşil.
+   - Yanlış cevap turuncu ve `Carpi` ile çizilir, doğru cevap yeşil. Hoca yanlış cevabı `kol` ile dinlemez (onaylıyor gibi görünür): `suphe` ya da `dusun`.
 6. **Kare incelemesi:** `$run render stills`; balon Hoca'nın saçına ya da tahtaya değiyor mu, tahtada taşma var mı, 0. kare tam mı.
 7. **Final:** `$run render`, `$run verify checks`, `$run verify asr`, sonra `post.md`.
 

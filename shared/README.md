@@ -11,7 +11,7 @@ Bütün videolar buradaki tek kopyayı kullanır; video klasörüne kopyalanmaz.
 | `remotion/` | `render.mjs`, açılış (`opener.tsx`), palet ve yardımcılar (`art.tsx`), çizim kitleri: `brick.tsx` (oyuncak tuğla), `sticker.tsx` (çıkartma), `pen.tsx` (kareli defter ve kalem) |
 | `html/render_kagit.mjs` | Kâğıt kolaj sahnesini MP4'e çevirir |
 | `cizgi/` | Çizgi film kiti, karakterler, mekânlar, dizi hafızası (`seriler.json`) |
-| `hoca-selin/` | Hoca + Selin sahnesi, pozlar, ağız ve göz yamaları |
+| `hoca-selin/` | Hoca + Selin sahnesi, pozlar, ağız ve göz yamaları, hareketli kol/baş katmanları, kısık efektler |
 | `fonts/`, `licenses/` | Yazı tipleri ve lisans metinleri |
 
 ## Adımlar

@@ -1,0 +1,261 @@
+[
+ {
+  "no": 16,
+  "bolum": 4,
+  "tur": "anahtar",
+  "zorluk": 3,
+  "hedef_sn": 50,
+  "baglam": [
+   "Bazı araç ve eşyalar, yüzeye uyguladıkları katı basıncı artıracak biçimde tasarlanır."
+  ],
+  "kok": "Buna göre aşağıdakilerden hangisi katı basıncını artırmaya yönelik bir uygulama __değildir__?",
+  "siklar": {
+   "A": "Ekmek bıçağının ağzının bilenmesi",
+   "B": "Raptiyenin ucunun sivri yapılması",
+   "C": "Futbol ayakkabılarının altına krampon dişleri yapılması",
+   "D": "Karda kaymak için geniş ve uzun kayak takımı kullanılması"
+  },
+  "dogru": "D",
+  "cozum": [
+   "Bilenen bıçak, sivri raptiye ve krampon dişleri zemine değen yüzeyi küçültür.",
+   "Yüzey küçülünce aynı kuvvetle basınç artar: A, B ve C basıncı artırır.",
+   "Kayak takımı ağırlığı geniş bir yüzeye yayar; basıncı azaltır.",
+   "Basıncı artırmaya yönelik olmayan uygulama D'dir."
+  ],
+  "hatalar": {
+   "A": "Bilenen bıçağın keskin kenarının yüzeyi küçülttüğünü gözden kaçırmış olabilirsin.",
+   "B": "Sivri ucun yüzeyi küçültüp basıncı artırdığını gözden kaçırmış olabilirsin.",
+   "C": "Krampon dişlerinin zemine değen yüzeyi küçülttüğünü gözden kaçırmış olabilirsin."
+  },
+  "kontrol": "DOGRU, HATALAR = yargi_sec({\n    'A': (True, \"Keskin kenar yüzeyi küçültür; basınç artar.\"),\n    'B': (True, \"Sivri uç yüzeyi küçültür; basınç artar.\"),\n    'C': (True, \"Dişler zemine değen yüzeyi küçültür; basınç artar.\"),\n    'D': (False, \"Kayak yüzeyi büyütür; basınç azalır.\"),\n}, olumsuz=True)"
+ },
+ {
+  "no": 17,
+  "bolum": 4,
+  "tur": "ikiz",
+  "zorluk": 4,
+  "hedef_sn": 100,
+  "ikiz_kaynak": {
+   "yil": 2023,
+   "soru_no": 15,
+   "kitapcik": "A",
+   "kazanim": "F.8.3.1.2",
+   "kaynak": "https://cdn.eba.gov.tr/yardimcikaynaklar/2023/06/2023_sayisal.pdf",
+   "dusunme_yolu": "Basınç–zaman grafiğinin biçimine uyan durumları, derinliğin zamanla nasıl değiştiğini düşünerek seçme."
+  },
+  "baglam": [
+   "Bir noktada oluşan sıvı basıncının zamanla değişimi grafikteki gibidir."
+  ],
+  "gorsel": {
+   "cizim": "zaman_grafigi",
+   "args": {
+    "seriler": [
+     {
+      "ad": "",
+      "noktalar": [
+       [
+        0,
+        0
+       ],
+       [
+        6,
+        60
+       ],
+       [
+        14,
+        60
+       ]
+      ]
+     }
+    ],
+    "x_max": 16,
+    "y_max": 80,
+    "x_baslik": "Zaman",
+    "y_baslik": "Sıvı basıncı",
+    "kesik": false,
+    "gen": 200,
+    "yuk": 120
+   }
+  },
+  "baglam_sonra": [
+   "Buna göre bu grafik;",
+   "I. havuzun yüzeyinden tabanına doğru dalan, sonra tabanda bekleyen bir dalgıcın üzerinde oluşan basınç,",
+   "II. tabanındaki musluk açılan, su dolu bir kabın tabanında oluşan basınç,",
+   "III. boş bir kaba musluktan su doldurulup musluk kapatıldıktan sonra kabın tabanında oluşan basınç"
+  ],
+  "kok": "durumlarından hangilerine ait olabilir?",
+  "siklar": {
+   "A": "Yalnız I",
+   "B": "I ve II",
+   "C": "I ve III",
+   "D": "II ve III"
+  },
+  "dogru": "C",
+  "cozum": [
+   "Grafikte basınç önce düzgün artıyor, sonra sabit kalıyor.",
+   "I. Dalgıç derine indikçe basınç artar; tabanda beklerken derinlik ve basınç sabittir: uyar.",
+   "II. Kap boşaldıkça su yüksekliği ve tabandaki basınç azalır: uymaz.",
+   "III. Kap doldukça basınç artar, musluk kapanınca sabit kalır: uyar."
+  ],
+  "hatalar": {
+   "A": "Kap doldurulurken tabandaki derinliğin de arttığını gözden kaçırmış olabilirsin.",
+   "B": "Boşalan kapta derinliğin azaldığını, basıncın düştüğünü gözden kaçırmış olabilirsin.",
+   "D": "Boşalan kabı grafiğe uydurup dalgıcın derinliğinin arttığını kaçırmış olabilirsin."
+  },
+  "kontrol": "# Her durum için derinliğin değişim deseni: (ilk evre, ikinci evre); grafik: ('artar', 'sabit')\ngrafik = ('artar', 'sabit')\ndurum = {'I': ('artar', 'sabit'), 'II': ('azalir', 'azalir'), 'III': ('artar', 'sabit')}\nI, II, III = (durum[k] == grafik for k in ('I', 'II', 'III'))\nDOGRU = sik(oncul(I=I, II=II, III=III))\nHATALAR = {\n    'A': sik(oncul('I')),          # III'ü görmemiş\n    'B': sik(oncul('I', 'II')),    # boşalan kabı uyar sanmış, III'ü kaçırmış\n    'D': sik(oncul('II', 'III')),  # boşalan kabı uyar sanmış, I'i kaçırmış\n}"
+ },
+ {
+  "no": 18,
+  "bolum": 4,
+  "tur": "ozgun",
+  "zorluk": 3,
+  "hedef_sn": 75,
+  "baglam": [
+   "İçinde bir miktar su bulunan, kapağı sıkıca kapalı bir pet şişe önce tabanı masaya değecek biçimde (1. durum), sonra ters çevrilip kapağı masaya değecek biçimde (2. durum) masaya konuluyor."
+  ],
+  "gorsel": {
+   "betik": "gorseller/s018.py"
+  },
+  "kok": "Buna göre 2. durumda, 1. duruma göre şişenin masaya uyguladığı basınç ve kuvvet nasıl değişir?",
+  "sik_basliklari": [
+   "Masaya uygulanan basınç",
+   "Masaya uygulanan kuvvet"
+  ],
+  "siklar": {
+   "A": "Artar | Artar",
+   "B": "Artar | Değişmez",
+   "C": "Değişmez | Değişmez",
+   "D": "Azalır | Değişmez"
+  },
+  "dogru": "B",
+  "cozum": [
+   "Şişenin ağırlığı değişmediği için masaya uyguladığı kuvvet değişmez.",
+   "2. durumda masaya değen yüzey (kapak) tabandan küçüktür.",
+   "Aynı kuvvet daha küçük yüzeye etki ettiğinden basınç artar.",
+   "Basınç artar, kuvvet değişmez."
+  ],
+  "hatalar": {
+   "A": "Basınç arttığı için kuvvetin de arttığını sanmış olabilirsin.",
+   "C": "Basıncı yalnız ağırlığa bağlayıp yüzey değişimini hesaba katmamış olabilirsin.",
+   "D": "Kapağın değdiği yüzeyin tabandan küçük olduğunu gözden kaçırmış olabilirsin."
+  },
+  "kontrol": "G = 5; A1, A2 = 30, 4                 # ağırlık; taban ve kapak yüzeyleri (göreli)\ndeg = lambda a, b: 'Artar' if b > a else ('Azalır' if b < a else 'Değişmez')\nbasinc = deg(Rational(G, A1), Rational(G, A2)); kuvvet = deg(G, G)\nDOGRU = sik(basinc + ' | ' + kuvvet)\nHATALAR = {\n    'A': sik('Artar | ' + deg(G, G + 1)),       # kuvvetin de arttığını sanmış\n    'C': sik(deg(G, G) + ' | ' + kuvvet),       # basıncı yalnız ağırlığa bağlamış\n    'D': sik(deg(Rational(G, A2), Rational(G, A1)) + ' | ' + kuvvet),  # yüzeyleri ters karşılaştırmış\n}"
+ },
+ {
+  "no": 19,
+  "bolum": 4,
+  "tur": "aday",
+  "zorluk": 5,
+  "hedef_sn": 120,
+  "aday_dayanak": "örnek 2025-2026_3-04 (delikten fışkıran sıvı, yoğunluk–derinlik) ve 2026-10 öncüllü biçim; eğilim: sıvı basıncında iki değişken birlikte",
+  "baglam": [
+   "Özdeş K ve L kaplarının yan yüzeylerinde, tabandan aynı yükseklikte birer delik vardır. K'ye su, L'ye yoğunluğu sudan büyük olan tuzlu su aynı yüksekliğe kadar konuluyor. Delikler aynı anda açıldığında sıvıların şekildeki gibi fışkırdığı gözlemleniyor."
+  ],
+  "gorsel": {
+   "betik": "gorseller/s019.py"
+  },
+  "baglam_sonra": [
+   "Buna göre;",
+   "I. Deliklerin bulunduğu derinlikte tuzlu suyun basıncı suyun basıncından büyüktür.",
+   "II. Kaplara aynı hacimde sıvı konulsaydı iki sıvı da eşit uzaklığa fışkırırdı.",
+   "III. Delikler tabana daha yakın açılsaydı sıvılar daha kısa uzaklığa fışkırırdı."
+  ],
+  "kok": "yargılarından hangileri doğrudur?",
+  "siklar": {
+   "A": "Yalnız I",
+   "B": "I ve II",
+   "C": "I ve III",
+   "D": "I, II ve III"
+  },
+  "dogru": "A",
+  "cozum": [
+   "I. Derinlikler eşit; tuzlu su daha uzağa fışkırdığına göre basıncı büyüktür: doğru.",
+   "II. Özdeş kaplarda eşit hacim eşit yükseklik demektir; uzaklıklar yine farklıdır: yanlış.",
+   "III. Delik tabana yaklaşınca derinlik ve basınç artar, sıvı daha uzağa fışkırır: yanlış.",
+   "Doğru yargı yalnız I'dir."
+  ],
+  "hatalar": {
+   "B": "Sıvı miktarı eşitlenince basıncın eşitleneceğini sanmış olabilirsin; yoğunluk farkı sürer.",
+   "C": "Tabana yaklaşınca derinliğin arttığını değil azaldığını düşünmüş olabilirsin.",
+   "D": "Basıncı sıvı miktarına bağlamış ve derinliği ters değerlendirmiş olabilirsin."
+  },
+  "kontrol": "d_su, d_tuzlu = 10, 12            # göreli yoğunluklar\nh = 64                            # deliğin bulunduğu derinlik (her iki kapta eşit)\nP = lambda d, derinlik: d * derinlik\nI = P(d_tuzlu, h) > P(d_su, h)\nII = P(d_tuzlu, h) == P(d_su, h)       # eşit hacim = eşit yükseklik (özdeş kaplar)\nIII = P(d_su, h + 20) < P(d_su, h)     # tabana yaklaşmak derinliği artırır\nDOGRU = sik(oncul(I=I, II=II, III=III))\nHATALAR = {\n    'B': sik(oncul('I', 'II')),        # miktar eşitlenince basıncın eşitleneceğini sanmış\n    'C': sik(oncul('I', 'III')),       # derinliği ters değerlendirmiş\n    'D': sik(oncul('I', 'II', 'III')), # iki yanılgı birden\n}"
+ },
+ {
+  "no": 20,
+  "bolum": 4,
+  "tur": "ozgun",
+  "zorluk": 4,
+  "hedef_sn": 100,
+  "tam_sayfa": true,
+  "dayanak": "2022-10 ve 2021-13: aynı değişkeni sınayan iki uygulamayı seçme (tablo biçimi özgün)",
+  "baglam": [
+   "Bir öğrenci, özdeş tahta blokları kum zemine farklı biçimlerde bırakıp kumda oluşan izlerin derinliğini gözlemliyor. İki blok kullandığı denemelerde blokları birbirine yapıştırıyor. Yaptığı denemeler ve gözlemleri tabloda verilmiştir."
+  ],
+  "gorsel": {
+   "cizim": "tablo",
+   "args": {
+    "basliklar": [
+     "Deneme",
+     "Blok sayısı",
+     "Kuma değen yüzey",
+     "İzin derinliği"
+    ],
+    "satirlar": [
+     [
+      "1",
+      "1",
+      "Bir bloğun geniş yüzü",
+      "Az"
+     ],
+     [
+      "2",
+      "2 (üst üste)",
+      "Bir bloğun geniş yüzü",
+      "Orta"
+     ],
+     [
+      "3",
+      "1",
+      "Bir bloğun dar yüzü",
+      "Orta"
+     ],
+     [
+      "4",
+      "2 (üst üste)",
+      "Bir bloğun dar yüzü",
+      "Çok"
+     ],
+     [
+      "5",
+      "2 (yan yana)",
+      "İki bloğun geniş yüzü",
+      "Az"
+     ]
+    ],
+    "boyut": 14,
+    "satir_yuk": 32
+   }
+  },
+  "kok": "Öğrenci \"Katı basıncı, cismin zemine değen yüzey alanına bağlıdır.\" sonucuna aşağıdaki denemelerden hangi ikisini karşılaştırarak ulaşabilir?",
+  "siklar": {
+   "A": "1 ve 2",
+   "B": "1 ve 4",
+   "C": "2 ve 3",
+   "D": "2 ve 4"
+  },
+  "dogru": "D",
+  "cozum": [
+   "Yüzey alanının etkisini görmek için ağırlık (blok sayısı) aynı, yüzey alanı farklı olmalıdır.",
+   "1 ve 2'de yüzey aynı, ağırlık farklıdır: ağırlığın etkisi görülür.",
+   "1 ve 4 ile 2 ve 3'te hem ağırlık hem yüzey farklıdır; etki ayırt edilemez.",
+   "2 ve 4'te iki blok (eşit ağırlık), farklı yüzeyler var: doğru karşılaştırma D'dir."
+  ],
+  "hatalar": {
+   "A": "Ağırlığın etkisini gösteren denemeleri yüzey alanının etkisi sanmış olabilirsin.",
+   "B": "Hem ağırlığın hem yüzeyin değiştiği denemeleri karşılaştırmış olabilirsin.",
+   "C": "Blok sayısının da farklı olduğunu gözden kaçırmış olabilirsin."
+  },
+  "kontrol": "# deneme: (ağırlık = blok sayısı, kuma değen yüzey alanı; geniş yüz 3, dar yüz 1 birim)\nd = {1: (1, 3), 2: (2, 3), 3: (1, 1), 4: (2, 1), 5: (2, 6)}\nuygun_cift = lambda a, b: d[a][0] == d[b][0] and d[a][1] != d[b][1]\nsecenek = {'A': (1, 2), 'B': (1, 4), 'C': (2, 3), 'D': (2, 4)}\nDOGRU = tek([h for h, (a, b) in secenek.items() if uygun_cift(a, b)])\nHATALAR = {\n    'A': sik('1 ve 2'),   # ağırlığın etkisini seçmiş\n    'B': sik('1 ve 4'),   # iki değişken birden\n    'C': sik('2 ve 3'),   # blok sayısı farkını görmemiş\n}"
+ }
+]

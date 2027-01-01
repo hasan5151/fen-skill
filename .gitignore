@@ -1,0 +1,16 @@
+# kurulumla gelenler
+node_modules/
+.venv/
+tools/
+__pycache__/
+*.pyc
+
+# gizli
+.env
+
+# üretilen ders içeriği (depoda yalnızca skill'ler ve kurulum durur)
+/Fen/
+/Fizik/
+/fasikul/
+/animation-films/
+.claude/settings.local.json

@@ -1,0 +1,20 @@
+{
+  "id": "hoca-selin-ornek",
+  "title": "Ay'da kütlen değişir mi?",
+  "composition": "Reel",
+  "opener": { "lines": [ { "text": "Ay'da kütlen" }, { "text": "değişir mi?", "accent": true } ] },
+  "language": "tr-TR",
+  "fps": 30,
+  "fixed_stage": true,
+  "voice_name": "Liam (Hoca) + Jessica (Selin)",
+  "model": "eleven_v4",
+  "tail_s": 1.6,
+  "cut_lead_s": 0.12,
+  "caption_font": "../../shared/fonts/ArchivoBlack.ttf",
+  "caption_font_px": 56,
+  "caption_font_weight": 400,
+  "caption_word_gap_em": 0.27,
+  "caption_uppercase": false,
+  "caption_box_px": 820,
+  "caption_fallback_chars": 24
+}

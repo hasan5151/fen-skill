@@ -1,0 +1,210 @@
+{
+ "review_status": "pending_actual_watch",
+ "video_duration_s": 63.13,
+ "watched_full_audio": false,
+ "viewed_rendered_frames": false,
+ "watched_motion_between_frames": false,
+ "unresolved_defects": [
+  "Fill only after reviewing actual video"
+ ],
+ "scenes": [
+  {
+   "id": "acilis",
+   "start_s": 0.0,
+   "end_s": 4.73,
+   "scores": {
+    "semantic_action": null,
+    "variety": null,
+    "continuity": null,
+    "legibility": null,
+    "audio_sync": null,
+    "art_direction": null
+   },
+   "observed_motion": "TODO: show exactly what moved and how it changed",
+   "result_on_screen": "TODO: describe visible consequence at actual timestamp",
+   "caption_audio_evidence": "TODO: verify the heard voice and rendered caption",
+   "improvement_note": "TODO: record rework or why this shot succeeds",
+   "unresolved_severe_defect": true
+  },
+  {
+   "id": "surtunme",
+   "start_s": 4.73,
+   "end_s": 13.23,
+   "scores": {
+    "semantic_action": null,
+    "variety": null,
+    "continuity": null,
+    "legibility": null,
+    "audio_sync": null,
+    "art_direction": null
+   },
+   "observed_motion": "TODO: show exactly what moved and how it changed",
+   "result_on_screen": "TODO: describe visible consequence at actual timestamp",
+   "caption_audio_evidence": "TODO: verify the heard voice and rendered caption",
+   "improvement_note": "TODO: record rework or why this shot succeeds",
+   "unresolved_severe_defect": true
+  },
+  {
+   "id": "zit-ceker",
+   "start_s": 13.23,
+   "end_s": 20.53,
+   "scores": {
+    "semantic_action": null,
+    "variety": null,
+    "continuity": null,
+    "legibility": null,
+    "audio_sync": null,
+    "art_direction": null
+   },
+   "observed_motion": "TODO: show exactly what moved and how it changed",
+   "result_on_screen": "TODO: describe visible consequence at actual timestamp",
+   "caption_audio_evidence": "TODO: verify the heard voice and rendered caption",
+   "improvement_note": "TODO: record rework or why this shot succeeds",
+   "unresolved_severe_defect": true
+  },
+  {
+   "id": "ayni-iter",
+   "start_s": 20.53,
+   "end_s": 28.0,
+   "scores": {
+    "semantic_action": null,
+    "variety": null,
+    "continuity": null,
+    "legibility": null,
+    "audio_sync": null,
+    "art_direction": null
+   },
+   "observed_motion": "TODO: show exactly what moved and how it changed",
+   "result_on_screen": "TODO: describe visible consequence at actual timestamp",
+   "caption_audio_evidence": "TODO: verify the heard voice and rendered caption",
+   "improvement_note": "TODO: record rework or why this shot succeeds",
+   "unresolved_severe_defect": true
+  },
+  {
+   "id": "duvara-tut",
+   "start_s": 28.0,
+   "end_s": 33.2,
+   "scores": {
+    "semantic_action": null,
+    "variety": null,
+    "continuity": null,
+    "legibility": null,
+    "audio_sync": null,
+    "art_direction": null
+   },
+   "observed_motion": "TODO: show exactly what moved and how it changed",
+   "result_on_screen": "TODO: describe visible consequence at actual timestamp",
+   "caption_audio_evidence": "TODO: verify the heard voice and rendered caption",
+   "improvement_note": "TODO: record rework or why this shot succeeds",
+   "unresolved_severe_defect": true
+  },
+  {
+   "id": "terazi",
+   "start_s": 33.2,
+   "end_s": 36.33,
+   "scores": {
+    "semantic_action": null,
+    "variety": null,
+    "continuity": null,
+    "legibility": null,
+    "audio_sync": null,
+    "art_direction": null
+   },
+   "observed_motion": "TODO: show exactly what moved and how it changed",
+   "result_on_screen": "TODO: describe visible consequence at actual timestamp",
+   "caption_audio_evidence": "TODO: verify the heard voice and rendered caption",
+   "improvement_note": "TODO: record rework or why this shot succeeds",
+   "unresolved_severe_defect": true
+  },
+  {
+   "id": "kayma",
+   "start_s": 36.33,
+   "end_s": 43.87,
+   "scores": {
+    "semantic_action": null,
+    "variety": null,
+    "continuity": null,
+    "legibility": null,
+    "audio_sync": null,
+    "art_direction": null
+   },
+   "observed_motion": "TODO: show exactly what moved and how it changed",
+   "result_on_screen": "TODO: describe visible consequence at actual timestamp",
+   "caption_audio_evidence": "TODO: verify the heard voice and rendered caption",
+   "improvement_note": "TODO: record rework or why this shot succeeds",
+   "unresolved_severe_defect": true
+  },
+  {
+   "id": "yakin",
+   "start_s": 43.87,
+   "end_s": 49.9,
+   "scores": {
+    "semantic_action": null,
+    "variety": null,
+    "continuity": null,
+    "legibility": null,
+    "audio_sync": null,
+    "art_direction": null
+   },
+   "observed_motion": "TODO: show exactly what moved and how it changed",
+   "result_on_screen": "TODO: describe visible consequence at actual timestamp",
+   "caption_audio_evidence": "TODO: verify the heard voice and rendered caption",
+   "improvement_note": "TODO: record rework or why this shot succeeds",
+   "unresolved_severe_defect": true
+  },
+  {
+   "id": "dusme",
+   "start_s": 49.9,
+   "end_s": 54.9,
+   "scores": {
+    "semantic_action": null,
+    "variety": null,
+    "continuity": null,
+    "legibility": null,
+    "audio_sync": null,
+    "art_direction": null
+   },
+   "observed_motion": "TODO: show exactly what moved and how it changed",
+   "result_on_screen": "TODO: describe visible consequence at actual timestamp",
+   "caption_audio_evidence": "TODO: verify the heard voice and rendered caption",
+   "improvement_note": "TODO: record rework or why this shot succeeds",
+   "unresolved_severe_defect": true
+  },
+  {
+   "id": "kural",
+   "start_s": 54.9,
+   "end_s": 58.43,
+   "scores": {
+    "semantic_action": null,
+    "variety": null,
+    "continuity": null,
+    "legibility": null,
+    "audio_sync": null,
+    "art_direction": null
+   },
+   "observed_motion": "TODO: show exactly what moved and how it changed",
+   "result_on_screen": "TODO: describe visible consequence at actual timestamp",
+   "caption_audio_evidence": "TODO: verify the heard voice and rendered caption",
+   "improvement_note": "TODO: record rework or why this shot succeeds",
+   "unresolved_severe_defect": true
+  },
+  {
+   "id": "kapanis",
+   "start_s": 58.43,
+   "end_s": 63.13,
+   "scores": {
+    "semantic_action": null,
+    "variety": null,
+    "continuity": null,
+    "legibility": null,
+    "audio_sync": null,
+    "art_direction": null
+   },
+   "observed_motion": "TODO: show exactly what moved and how it changed",
+   "result_on_screen": "TODO: describe visible consequence at actual timestamp",
+   "caption_audio_evidence": "TODO: verify the heard voice and rendered caption",
+   "improvement_note": "TODO: record rework or why this shot succeeds",
+   "unresolved_severe_defect": true
+  }
+ ]
+}

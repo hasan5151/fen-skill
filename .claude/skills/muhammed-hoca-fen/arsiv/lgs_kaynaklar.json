@@ -1,0 +1,109 @@
+{
+ "aciklama": "MEB LGS sayısal bölüm A kitapçıkları (matematik + fen bilimleri). fen_sayfalar: ilk ve son fen sorusu sayfası (1 tabanlı PDF sayfası). Cevap anahtarı kitapçığın son sayfasındadır; cevap_anahtari FEN 1–20 sırasıdır (anahtar sayfasındaki ikinci 1–20 dizisi). planli_sinavlar: MEB'in açıkladığı, henüz yapılmamış sınav tarihleri. dar_kapsam: o yıl sınav kapsamı daraltılmıştı; eğilim hesaplarında ayrı tutulur.",
+ "yillar": {
+  "2018": {
+   "tarih": "2018-06-02",
+   "kitapcik": "A",
+   "url": "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2018_06/03153730_SAYISAL_BYLYM_A_kitapYY.pdf",
+   "sayfa_sayisi": 25,
+   "cevap_anahtari": "ACBCDBDCABBDDABACBCD",
+   "fen_sayfalar": [
+    11,
+    22
+   ]
+  },
+  "2019": {
+   "tarih": "2019-06-01",
+   "kitapcik": "A",
+   "url": "https://www.meb.gov.tr/meb_iys_dosyalar/2019_06/02130019_2019_SAYISAL_BOLUM.pdf",
+   "sayfa_sayisi": 33,
+   "cevap_anahtari": "CDACCBDACADABCDCDABB",
+   "fen_sayfalar": [
+    18,
+    30
+   ]
+  },
+  "2020": {
+   "tarih": "2020-06-20",
+   "kitapcik": "A",
+   "url": "https://cdn.eba.gov.tr/icerik/2020/06/2020_sayisal_bolum_a.pdf",
+   "sayfa_sayisi": 33,
+   "cevap_anahtari": "DCACCDDBCABADCCBBDAB",
+   "dar_kapsam": "Yalnız 8. sınıf 1. dönem konuları (salgın).",
+   "fen_sayfalar": [
+    18,
+    31
+   ]
+  },
+  "2021": {
+   "tarih": "2021-06-06",
+   "kitapcik": "A",
+   "url": "https://cdn.eba.gov.tr/icerik/lgs/2021_SAYISAL_BOLUM_A_.pdf",
+   "sayfa_sayisi": 33,
+   "cevap_anahtari": "DABCBACDBBADCADBACCD",
+   "fen_sayfalar": [
+    20,
+    31
+   ]
+  },
+  "2022": {
+   "tarih": "2022-06-05",
+   "kitapcik": "A",
+   "url": "https://cdn.eba.gov.tr/icerik/lgs/2022_sayisal_bolum_a_kitapcigi_ve_cevap_anahtari.pdf",
+   "sayfa_sayisi": 33,
+   "cevap_anahtari": "DBCACBCDACDABBACBDAD",
+   "fen_sayfalar": [
+    17,
+    31
+   ]
+  },
+  "2023": {
+   "tarih": "2023-06-04",
+   "kitapcik": "A",
+   "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2023/06/2023_sayisal.pdf",
+   "sayfa_sayisi": 33,
+   "cevap_anahtari": "ADBCBCADABBCDBACADCD",
+   "dar_kapsam": "Yalnız 8. sınıf 1. dönem konuları (6 Şubat depremleri sonrası MEB kararı).",
+   "fen_sayfalar": [
+    18,
+    30
+   ]
+  },
+  "2024": {
+   "tarih": "2024-06-02",
+   "kitapcik": "A",
+   "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2024/06/lgs/2024sayisal.pdf",
+   "sayfa_sayisi": 33,
+   "cevap_anahtari": "BDDABCDACDBACACDBABC",
+   "fen_sayfalar": [
+    18,
+    30
+   ]
+  },
+  "2025": {
+   "tarih": "2025-06-15",
+   "kitapcik": "A",
+   "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/06/lgss/2025sayisal.pdf",
+   "sayfa_sayisi": 33,
+   "cevap_anahtari": "ACDCBDADBCCBADACBCAD",
+   "fen_sayfalar": [
+    17,
+    30
+   ]
+  },
+  "2026": {
+   "tarih": "2026-06-13",
+   "kitapcik": "A",
+   "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2026/06/trlgs/a_2026_sayisal.pdf",
+   "sayfa_sayisi": 33,
+   "cevap_anahtari": "CADBACBDBCBADCADBCAB",
+   "fen_sayfalar": [
+    18,
+    30
+   ]
+  }
+ },
+ "planli_sinavlar": {
+  "2027": "2027-06-13"
+ }
+}

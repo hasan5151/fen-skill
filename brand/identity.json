@@ -1,0 +1,36 @@
+{
+  "name": "Sade başlık açılışı",
+  "rule": "Yalnızca ilk kare / açılış için değişmez kimlik. Yazı tipi, ağırlık, renkler, boyutlar ve yerleşim buradan okunur, kodda yeniden yazılmaz. Videoya göre yalnızca başlık metni, vurgulanan kelime ve alttaki konu çizimi değişir; açılıştan sonra palet, tipografi ve stil serbesttir.",
+  "canvas": { "w": 1080, "h": 1920 },
+  "background": "#0F1B2D",
+  "font": { "family": "Archivo Black", "file": "ArchivoBlack.ttf", "weight": 400, "note": "Tek ağırlıklı font; faux bold/italic yok" },
+  "colors": {
+    "title": "#F6F5F0",
+    "accentBox": "#FFD23F",
+    "accentText": "#0F1B2D",
+    "ice": "#EAF6FA",
+    "iceShade": "#BFD9E4",
+    "deep": "#2B5C86",
+    "deepLight": "#3A75A6",
+    "mint": "#3DDC97",
+    "coral": "#FF6B5E"
+  },
+  "title": {
+    "baselineY": 720,
+    "widthPx": 940,
+    "charWidthEm": 0.68,
+    "maxPx": 230,
+    "accentMaxPx": 200,
+    "accentScale": 0.95,
+    "box": { "padX": 60, "heightEm": 1.28, "topEm": 0.78, "radius": 30, "rotateDeg": -3, "textDyEm": 0.3, "offsetEm": 0.95 },
+    "holdSeconds": 0.8,
+    "exitSeconds": 0.3,
+    "exitLiftPx": 170
+  },
+  "art": {
+    "zone": { "x": 240, "y": 1060, "w": 600, "h": 400 },
+    "rules": "Tek küçük düz çizim (gradyan, gölge, ızgara, daire süsü yok), yalnızca bu paletle; 0. kare = kapak olduğundan çizim 0. karede tam ve eksiksiz görünür."
+  },
+  "cover": { "frame": 0, "safeY": [450, 1450], "note": "İlk görüntü kapak fotoğrafıdır; profil ızgarası ortadan kırpar." },
+  "forbidden": ["noktalı ızgara", "dekoratif daire", "gölge", "hesap adı", "alt bilgi kartı", "maskot", "sahne sayacı"]
+}

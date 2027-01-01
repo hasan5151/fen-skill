@@ -1,0 +1,354 @@
+[
+ {
+  "no": 1,
+  "bolum": 1,
+  "tur": "anahtar",
+  "zorluk": 3,
+  "hedef_sn": 60,
+  "dayanak": "2023-13 ve örnek 2023-2024_1-04: aynı ağırlıkla temas alanının değişmesi",
+  "baglam": [
+   "Basınç, birim yüzeye etki eden dik kuvvettir.",
+   "Bir öğrenci özdeş üç tuğlayı, özellikleri her yerinde aynı olan kum zemine şekildeki gibi farklı yüzeyleri kuma değecek biçimde bırakıyor."
+  ],
+  "gorsel": {
+   "cizim": "katilar",
+   "args": {
+    "zemin": "kum",
+    "bosluk": 22,
+    "cisimler": [
+     {
+      "gen": 60,
+      "yuk": 20,
+      "der": 30,
+      "malzeme": "kirmizi",
+      "etiket": "K"
+     },
+     {
+      "gen": 60,
+      "yuk": 30,
+      "der": 20,
+      "malzeme": "kirmizi",
+      "etiket": "L"
+     },
+     {
+      "gen": 20,
+      "yuk": 60,
+      "der": 30,
+      "malzeme": "kirmizi",
+      "etiket": "M"
+     }
+    ]
+   }
+  },
+  "kok": "Buna göre tuğlaların kumda bıraktığı izlerin derinliğiyle ilgili aşağıdakilerden hangisi doğrudur?",
+  "siklar": {
+   "A": "En derin iz K'de oluşur, çünkü K'nin kuma değen yüzeyi en büyüktür.",
+   "B": "Tuğlaların ağırlıkları eşit olduğu için izlerin derinlikleri eşittir.",
+   "C": "En derin iz M'de oluşur, çünkü aynı ağırlık en küçük yüzeye etki eder.",
+   "D": "En derin iz M'de oluşur, çünkü M'nin yerden yüksekliği en fazladır."
+  },
+  "dogru": "C",
+  "cozum": [
+   "Tuğlalar özdeş olduğundan kuma uyguladıkları kuvvet (ağırlık) eşittir.",
+   "Kuma değen yüzey alanı K'de en büyük, M'de en küçüktür.",
+   "Aynı kuvvet daha küçük yüzeye etki ettiğinde basınç ve iz derinliği artar.",
+   "En derin iz M'de oluşur; nedeni yüksekliği değil, yüzey alanının küçük olmasıdır."
+  ],
+  "hatalar": {
+   "A": "Yüzey alanı büyüdükçe basıncın arttığını sanmış olabilirsin.",
+   "B": "Basıncı yalnız ağırlığa bağlayıp yüzey alanını hesaba katmamış olabilirsin.",
+   "D": "Sonucu doğru bulup basıncı yüzey alanı yerine yüksekliğe bağlamış olabilirsin."
+  },
+  "kontrol": "DOGRU, HATALAR = yargi_sec({\n    'A': (False, \"Yüzey büyüdükçe aynı ağırlıkla basınç azalır; K'de iz en sığdır.\"),\n    'B': (False, \"Ağırlıklar eşit ama yüzey alanları farklı olduğundan basınçlar farklıdır.\"),\n    'C': (True, \"Eşit ağırlık en küçük yüzeye (M) etki edince basınç en büyük olur.\"),\n    'D': (False, \"Katı basıncı yüksekliğe değil, ağırlık ve yüzey alanına bağlıdır.\"),\n})"
+ },
+ {
+  "no": 2,
+  "bolum": 1,
+  "tur": "anahtar",
+  "zorluk": 3,
+  "hedef_sn": 55,
+  "baglam": [
+   "Günlük yaşamda bazı araç ve eşyalar, yüzeye uyguladıkları katı basıncı artıracak ya da azaltacak biçimde tasarlanır."
+  ],
+  "baglam_sonra": [
+   "Buna göre;",
+   "I. karda yürümek için tabanı geniş kar ayakkabısı giyilmesi,",
+   "II. ekmek bıçağının ağzının bilenmesi,",
+   "III. ağır yük taşıyan tırların dorselerinde çok sayıda tekerlek kullanılması"
+  ],
+  "kok": "uygulamalarından hangilerinde katı basıncı azaltılır?",
+  "siklar": {
+   "A": "Yalnız I",
+   "B": "Yalnız III",
+   "C": "I ve II",
+   "D": "I ve III"
+  },
+  "dogru": "D",
+  "cozum": [
+   "I. Geniş taban, ağırlığı daha büyük yüzeye yayar; basınç azalır, kişi kara gömülmez.",
+   "II. Bilenen bıçağın keskin kenarının yüzeyi küçülür; basınç artar.",
+   "III. Çok sayıda tekerlek yola değen toplam yüzeyi artırır; basınç azalır.",
+   "Basıncın azaltıldığı uygulamalar I ve III'tür."
+  ],
+  "hatalar": {
+   "A": "Tekerlek sayısı artınca yola değen yüzeyin büyüdüğünü gözden kaçırmış olabilirsin.",
+   "B": "Kar ayakkabısının tabanı genişleyince basıncın azaldığını gözden kaçırmış olabilirsin.",
+   "C": "Bıçağı bilemenin yüzeyi küçültüp basıncı artırdığını gözden kaçırmış olabilirsin."
+  },
+  "kontrol": "I, II, III = True, False, True\nDOGRU = sik(oncul(I=I, II=II, III=III))\nHATALAR = {\n    'A': sik(oncul('I')),  # III'te toplam temas yüzeyinin arttığını görmemiş\n    'B': sik(oncul('III')),  # I'de geniş tabanın basıncı azalttığını görmemiş\n    'C': sik(oncul('I', 'II')),  # bilemeyi basıncı azaltan uygulama sanmış, III'ü kaçırmış\n}"
+ },
+ {
+  "no": 3,
+  "bolum": 1,
+  "tur": "ikiz",
+  "zorluk": 4,
+  "hedef_sn": 100,
+  "ikiz_kaynak": {
+   "yil": 2026,
+   "soru_no": 9,
+   "kitapcik": "A",
+   "kazanim": "F.8.3.1.1",
+   "kaynak": "https://cdn.eba.gov.tr/yardimcikaynaklar/2026/06/trlgs/a_2026_sayisal.pdf",
+   "dusunme_yolu": "İz derinliği grafiğinden basınçları sıralayıp ağırlık ya da yüzey alanı eşitken diğer niceliği karşılaştırma."
+  },
+  "baglam": [
+   "Bir pastacı, kurabiye hamurunu düzleştirdikten sonra şekil vermek için kullandığı K ve L metal kalıplarını hamurun üzerine bırakıyor. Hamurun özellikleri her yerinde aynıdır. Kalıpların hamurda bıraktığı izlerin derinliği grafikte gösterilmiştir."
+  ],
+  "gorsel": {
+   "cizim": "lgs_sutun",
+   "args": {
+    "kategoriler": [
+     "K",
+     "L"
+    ],
+    "seriler": [
+     2,
+     4
+    ],
+    "zemin": "isaretli",
+    "isaretler": [],
+    "sutun_gen": 30,
+    "yuk": 120,
+    "malzemeler": [
+     "mavi",
+     "turuncu"
+    ],
+    "y_baslik": "İzin derinliği",
+    "x_baslik": "Kalıp"
+   }
+  },
+  "baglam_sonra": [
+   "Buna göre kalıpların ağırlıkları ve hamura değen yüzey alanlarıyla ilgili;",
+   "I. Kalıpların ağırlıkları eşitse K'nin hamura değen yüzey alanı L'ninkinden büyüktür.",
+   "II. K'nin hamura değen yüzey alanı L'ninkinden büyükse K'nin ağırlığı L'ninkinden küçüktür.",
+   "III. Kalıpların hamura değen yüzey alanları eşitse L'nin ağırlığı K'ninkinden büyüktür."
+  ],
+  "kok": "yargılarından hangileri __kesinlikle__ doğrudur?",
+  "siklar": {
+   "A": "Yalnız I",
+   "B": "I ve II",
+   "C": "I ve III",
+   "D": "I, II ve III"
+  },
+  "dogru": "C",
+  "cozum": [
+   "L'nin izi daha derin olduğundan L'nin hamura uyguladığı basınç K'ninkinden büyüktür.",
+   "I. Ağırlıklar eşitken basıncı küçük olan K'nin yüzeyi daha büyük olmalıdır: doğru.",
+   "II. K'nin yüzeyi büyükse ağırlığı L'ninkinden büyük de olabilir küçük de; kesin değil.",
+   "III. Yüzeyler eşitken basıncı büyük olan L'nin ağırlığı daha büyük olmalıdır: doğru."
+  ],
+  "hatalar": {
+   "A": "Yüzey alanları eşitken basıncı ağırlığın belirlediğini (III) gözden kaçırmış olabilirsin.",
+   "B": "II'deki durumda K'nin ağırlığının büyük de olabileceğini düşünmemiş olabilirsin.",
+   "D": "Olası bir durumu (II) kesin sonuç gibi kabul etmiş olabilirsin."
+  },
+  "kontrol": "# Basınç: L > K. II: K'nin alanı büyükken ağırlığı küçük de büyük de olabilir (basınç yine K'de küçük):\nfrom itertools import product\ndurumlar = [(gk, gl, ak, al) for gk, gl, ak, al in product([1, 2, 3, 4, 5], repeat=4) if Rational(gk, ak) < Rational(gl, al)]\nI = all(ak > al for gk, gl, ak, al in durumlar if gk == gl)\nII = all(gk < gl for gk, gl, ak, al in durumlar if ak > al)\nIII = all(gl > gk for gk, gl, ak, al in durumlar if ak == al)\nDOGRU = sik(oncul(I=I, II=II, III=III))\nHATALAR = {\n    'A': sik(oncul('I')),            # III'ü görmemiş\n    'B': sik(oncul('I', 'II')),      # II'yi kesin sanmış, III'ü kaçırmış\n    'D': sik(oncul('I', 'II', 'III')),  # II'yi de kesin sanmış\n}"
+ },
+ {
+  "no": 4,
+  "bolum": 1,
+  "tur": "ozgun",
+  "zorluk": 3,
+  "hedef_sn": 70,
+  "baglam": [
+   "Bir öğrenci, sivri uçları yukarı bakan çivilerin çakıldığı tahtalar hazırlıyor. Özdeş balonları bu tahtaların üzerine koyup her balonun üzerine aynı ağırlıkta bir kitap yerleştiriyor. Tahtalardaki çivi sayısını değiştirerek yaptığı gözlemleri tabloya kaydediyor."
+  ],
+  "gorsel": {
+   "cizim": "tablo",
+   "args": {
+    "basliklar": [
+     "Çivi sayısı",
+     "Gözlem"
+    ],
+    "satirlar": [
+     [
+      "1",
+      "Balon patladı."
+     ],
+     [
+      "40",
+      "Balon patlamadı."
+     ],
+     [
+      "120",
+      "Balon patlamadı."
+     ]
+    ],
+    "boyut": 13.5,
+    "satir_yuk": 30
+   }
+  },
+  "kok": "Bu deneyde bağımsız değişken ve bağımlı değişken aşağıdakilerin hangisinde doğru verilmiştir?",
+  "sik_basliklari": [
+   "Bağımsız değişken",
+   "Bağımlı değişken"
+  ],
+  "siklar": {
+   "A": "Çivi sayısı | Balonun patlayıp patlamaması",
+   "B": "Balonun patlayıp patlamaması | Çivi sayısı",
+   "C": "Kitabın ağırlığı | Çivi sayısı",
+   "D": "Çivi sayısı | Kitabın ağırlığı"
+  },
+  "dogru": "A",
+  "cozum": [
+   "Öğrencinin bilerek değiştirdiği değişken çivi sayısıdır: bağımsız değişken.",
+   "Çivi sayısına bağlı olarak gözlenen sonuç balonun patlayıp patlamamasıdır: bağımlı değişken.",
+   "Kitabın ağırlığı her denemede aynı tutulmuştur: kontrol edilen değişken.",
+   "Çivi sayısı arttıkça balona değen toplam yüzey büyür, basınç azalır ve balon patlamaz."
+  ],
+  "hatalar": {
+   "B": "Bağımlı ve bağımsız değişkeni yer değiştirmiş olabilirsin.",
+   "C": "Sabit tutulan (kontrol edilen) değişkeni bağımsız değişken sanmış olabilirsin.",
+   "D": "Kontrol edilen değişkeni bağımlı değişken sanmış olabilirsin."
+  },
+  "kontrol": "DOGRU, HATALAR = yargi_sec({\n    'A': (True, \"Değiştirilen çivi sayısı, ölçülen ise balonun patlamasıdır.\"),\n    'B': (False, \"Patlama sonucu ölçülen değişkendir; çivi sayısı değiştirilendir.\"),\n    'C': (False, \"Kitabın ağırlığı her denemede aynıdır; kontrol edilen değişkendir.\"),\n    'D': (False, \"Kitabın ağırlığı ölçülmez, sabit tutulur.\"),\n})"
+ },
+ {
+  "no": 5,
+  "bolum": 1,
+  "tur": "aday",
+  "zorluk": 4,
+  "hedef_sn": 90,
+  "aday_dayanak": "Eğilim: katı basıncı her yıl günlük hayat uygulamasıyla (2025-9, 2020-11); örnek 2025-2026_1-05; olumsuz kök biçimi 2019-2, 2022-8.",
+  "baglam": [
+   "Bir çiftçinin traktörü yağmurdan sonra tarlada çamura batıyor. Çiftçi, traktörün tekerleklerini aynı ağırlıkta ama daha geniş tekerleklerle değiştiriyor. Aynı çamurda tekerleklerin bıraktığı izlerin derinliği grafikteki gibi oluyor."
+  ],
+  "gorsel": {
+   "cizim": "lgs_sutun",
+   "args": {
+    "kategoriler": [
+     "Eski",
+     "Yeni"
+    ],
+    "seriler": [
+     5,
+     2
+    ],
+    "zemin": "isaretli",
+    "isaretler": [],
+    "sutun_gen": 30,
+    "yuk": 120,
+    "malzemeler": [
+     "kahve",
+     "yesil"
+    ],
+    "y_baslik": "İzin derinliği",
+    "x_baslik": "Tekerlek"
+   }
+  },
+  "kok": "Buna göre çiftçinin yaptığı değişiklikle ilgili aşağıdakilerden hangisi __söylenemez__?",
+  "siklar": {
+   "A": "Traktörün çamura uyguladığı toplam kuvvet değişmemiştir.",
+   "B": "Tekerleklerin çamura değen toplam yüzey alanı artmıştır.",
+   "C": "Traktörün çamura uyguladığı basınç azalmıştır.",
+   "D": "Traktörün ağırlığı azaldığı için çamura daha az batmıştır."
+  },
+  "dogru": "D",
+  "cozum": [
+   "Yeni tekerleklerin ağırlığı eskilerle aynıdır; traktörün ağırlığı, yani çamura uyguladığı kuvvet değişmez.",
+   "Tekerlekler genişlediği için çamura değen yüzey alanı artmıştır.",
+   "Aynı kuvvet daha büyük yüzeye etki ettiğinden basınç azalmış, iz sığlaşmıştır.",
+   "İzin azalmasının nedeni ağırlığın azalması değildir; söylenemeyecek ifade D'dir."
+  ],
+  "hatalar": {
+   "A": "Tekerleklerin ağırlığının değişmediğini kaçırıp kuvvetin azaldığını sanmış olabilirsin.",
+   "B": "Geniş tekerleğin çamura değen yüzeyi büyüttüğünü gözden kaçırmış olabilirsin.",
+   "C": "Sığ izin daha küçük basınçtan kaynaklandığını gözden kaçırmış olabilirsin."
+  },
+  "kontrol": "DOGRU, HATALAR = yargi_sec({\n    'A': (True, \"Tekerleklerin ağırlığı aynı olduğundan traktörün ağırlığı değişmez.\"),\n    'B': (True, \"Geniş tekerleklerin çamura değen yüzeyi büyüktür.\"),\n    'C': (True, \"Aynı kuvvet daha büyük yüzeye etki edince basınç azalır; iz sığlaşır.\"),\n    'D': (False, \"Ağırlık değişmemiştir; daha az batmanın nedeni yüzey alanının artmasıdır.\"),\n}, olumsuz=True)"
+ },
+ {
+  "no": 6,
+  "bolum": 1,
+  "tur": "ozgun",
+  "zorluk": 4,
+  "hedef_sn": 95,
+  "dayanak": "örnek 2025-2026_2-03: kesilen cismin parçalarıyla basınç karşılaştırması",
+  "baglam": [
+   "Özellikleri her yerinde aynı olan, özdeş üç tahta bloktan K bloğu kum zemine olduğu gibi bırakılıyor. L bloğu dikey olarak tam ortasından kesilip parçalardan biri kuma bırakılıyor. M bloğu da aynı biçimde kesilip iki parçası üst üste konularak kuma bırakılıyor."
+  ],
+  "gorsel": {
+   "cizim": "katilar",
+   "args": {
+    "zemin": "kum",
+    "bosluk": 26,
+    "cisimler": [
+     {
+      "gen": 64,
+      "yuk": 26,
+      "der": 22,
+      "malzeme": "kahve",
+      "etiket": "K"
+     },
+     {
+      "gen": 32,
+      "yuk": 26,
+      "der": 22,
+      "malzeme": "kahve",
+      "etiket": "L"
+     },
+     {
+      "gen": 32,
+      "yuk": 26,
+      "der": 22,
+      "malzeme": "kahve",
+      "etiket": "M",
+      "ust": [
+       {
+        "gen": 32,
+        "yuk": 26,
+        "malzeme": "kahve"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "baglam_sonra": [
+   "Buna göre blokların kumda bıraktığı izlerle ilgili;",
+   "I. L'nin bıraktığı izin derinliği K'ninkine eşittir.",
+   "II. M'nin bıraktığı izin derinliği K'ninkinden fazladır.",
+   "III. L'nin kuma uyguladığı kuvvet K'ninkine eşittir."
+  ],
+  "kok": "yargılarından hangileri doğrudur?",
+  "siklar": {
+   "A": "Yalnız II",
+   "B": "I ve II",
+   "C": "II ve III",
+   "D": "I, II ve III"
+  },
+  "dogru": "B",
+  "cozum": [
+   "L: ağırlık yarıya, kuma değen yüzey de yarıya iner; basınç değişmez, iz K'ninkine eşittir.",
+   "M: ağırlık aynı kalır, kuma değen yüzey yarıya iner; basınç artar, iz derinleşir.",
+   "III. L'nin ağırlığı K'ninkinin yarısıdır; kuvvetler eşit değildir.",
+   "Doğru yargılar I ve II'dir."
+  ],
+  "hatalar": {
+   "A": "Parçanın bir kısmı atılınca basıncın azaldığını sanıp I'i elemiş olabilirsin.",
+   "C": "Kuvvet ile basıncı karıştırıp L'nin kuvvetini K'ninkine eşit sanmış olabilirsin.",
+   "D": "Basınçlar eşit olduğu için kuvvetlerin de eşit olduğunu sanmış olabilirsin."
+  },
+  "kontrol": "G, A = 2, 2                     # K'nin ağırlığı ve kuma değen yüzeyi (göreli)\nPK = Rational(G, A)                # K: tam blok\nPL = Rational(G // 2, A // 2)      # L: ağırlık da yüzey de yarıya iner\nPM = Rational(G, A // 2)           # M: ağırlık aynı, yüzey yarıya iner\nI = PL == PK\nII = PM > PK\nIII = (G // 2) == G\nDOGRU = sik(oncul(I=I, II=II, III=III))\nHATALAR = {\n    'A': sik(oncul('II')),             # parça atılınca basıncın azaldığını sanmış\n    'C': sik(oncul('II', 'III')),      # kuvvet ile basıncı karıştırmış, I'i kaçırmış\n    'D': sik(oncul('I', 'II', 'III')), # kuvvetleri de eşit sanmış\n}"
+ }
+]

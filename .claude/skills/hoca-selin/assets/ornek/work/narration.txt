@@ -1,0 +1,12 @@
+# Kalıp sahne: yaygın yanılgı (kütle Ay'da değişir sanılır). Doğrusu: ağırlık yaklaşık altıda birine iner, kütle aynı kalır.
+#selin bosluk=1.4
+Çok kolay hocam!
+
+#selin
+Ay'da kütlem {yedi kilogram|7 kg} olur.
+
+#hoca
+Emin misin Selin?
+
+#hoca
+Gel, kütleyi ağırlıktan ayıralım.

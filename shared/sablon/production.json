@@ -1,0 +1,20 @@
+{
+  "id": "template",
+  "title": "Örnek Reel başlığı",
+  "composition": "Reel",
+  "opener": { "lines": [ { "text": "Başlık" }, { "text": "nedir?", "accent": true } ] },
+  "language": "tr-TR",
+  "fps": 30,
+  "voice_name": "Liam",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "model": "eleven_v4",
+  "tail_s": 1.05,
+  "cut_lead_s": 0.12,
+  "caption_font": "../../shared/fonts/Archivo.ttf",
+  "caption_font_px": 62,
+  "caption_font_weight": 900,
+  "caption_word_gap_em": 0.26,
+  "caption_uppercase": false,
+  "caption_box_px": 880,
+  "caption_fallback_chars": 26
+}

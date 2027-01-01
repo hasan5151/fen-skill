@@ -1,0 +1,24 @@
+{
+  "name": "fen-fizik-skilleri",
+  "private": true,
+  "description": "Fen Bilimleri ve lise Fizik dersleri için Claude Code skill'leri",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "@remotion/media": "4.0.539",
+    "remotion": "4.0.539",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "ffmpeg-static": "5.3.0",
+    "ffprobe-static": "3.1.0",
+    "puppeteer-core": "^25.17.0"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true,
+    "esbuild": false
+  }
+}

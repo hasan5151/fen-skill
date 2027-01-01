@@ -1,0 +1,50 @@
+{
+  "_aciklama": "Çizgi film dizi hafızası (skill: .claude/skills/cizgi-film). Karakter ve mekân bileşenleri shared/cizgi/ altında tek kopya durur, bölümler Fen/<ad>/ ya da Fizik/<ad>/ klasörleridir. Yeni dizi = yeni kayıt; devam bölümünde karakterler, tarz ve palet değişmez.",
+  "seriler": [
+    {
+      "id": "pamuk",
+      "ad": "Pamuk'un fen maceraları",
+      "durum": "hazır karakter ve mekânlar; henüz bölüm yok",
+      "tarz": "Düz vektör çizgi film: kalın koyu kontur (#2a1a12), düz dolgu + tek ton gölge, gece paleti (lacivert/mor), sıcak lamba ışığı, büyük parlak gözler.",
+      "karakterler": [
+        {
+          "ad": "Pamuk",
+          "dosya": "shared/cizgi/karakterler/Pamuk.tsx",
+          "tarif": "Turuncu tekir kedi, astronot cam kaskı, kırmızı düğmeli yaka; meraklı ve kendinden emin. Aracı: karton roket (Roket, aynı dosya)."
+        },
+        {
+          "ad": "Anne",
+          "dosya": "shared/cizgi/mekanlar/Gece.tsx (YatakOdasi)",
+          "tarif": "Pamuk'un sahibi; geceleri uyuyor, hiçbir şeyden haberi yok."
+        }
+      ],
+      "mekanlar": [
+        {
+          "ad": "Oda",
+          "dosya": "shared/cizgi/mekanlar/Gece.tsx"
+        },
+        {
+          "ad": "Cati",
+          "dosya": "shared/cizgi/mekanlar/Gece.tsx"
+        },
+        {
+          "ad": "AyYuzeyi",
+          "dosya": "shared/cizgi/mekanlar/Gece.tsx"
+        },
+        {
+          "ad": "YatakOdasi",
+          "dosya": "shared/cizgi/mekanlar/Gece.tsx"
+        },
+        {
+          "ad": "Uzay",
+          "dosya": "shared/cizgi/mekanlar/Uzay.tsx"
+        },
+        {
+          "ad": "TahtaOdasi",
+          "dosya": "shared/cizgi/mekanlar/Uzay.tsx"
+        }
+      ],
+      "bolumler": []
+    }
+  ]
+}

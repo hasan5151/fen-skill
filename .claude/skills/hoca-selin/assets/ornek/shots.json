@@ -1,0 +1,102 @@
+{
+  "story": {
+    "anchor": "ay-kutle",
+    "style_direction": "Hoca + Selin keçe sınıf: sabit kamera, tahta üstte, iki karakter altta, balon altyazı",
+    "throughline": "Selin kütle ile ağırlığı karıştırır, Hoca sorgular; tahtadaki satırlar bu konuşmaya göre değişir."
+  },
+  "titles": {},
+  "shots": [
+    {
+      "id": "cevap",
+      "word_index": 0,
+      "expect": "Çok",
+      "beat": null,
+      "family": "character_action",
+      "scale": "wide",
+      "world": "Keçe sınıf: lacivert tahta, solda Hoca, sağda Selin",
+      "actor": "selin-cevap",
+      "before": "Tahtada Dünya: 42 kg ve Ay: ? kg yazar, Selin başını kaşır.",
+      "action": "Selin cevabı söyler, soru işaretinin yerine turuncu 7 kg gelir.",
+      "after": "Tahtada Ay: 7 kg yazar, Selin başparmağını kaldırır.",
+      "reveal_frame": 42,
+      "settle_frame": 150,
+      "transition_motive": "Açılış: soru tahtada hazır durur, ilk söz Selin'in.",
+      "focal_bbox": [
+        0.09,
+        0.1,
+        0.82,
+        0.3
+      ],
+      "text_elements": [
+        {
+          "text": "Dünya: 42 kg",
+          "role": "headline",
+          "font_px": 104,
+          "bbox": [
+            0.16,
+            0.18,
+            0.68,
+            0.06
+          ]
+        },
+        {
+          "text": "Ay: 7 kg",
+          "role": "headline",
+          "font_px": 104,
+          "bbox": [
+            0.26,
+            0.29,
+            0.48,
+            0.06
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sorgu",
+      "word_index": 7,
+      "expect": "Emin",
+      "beat": null,
+      "family": "character_action",
+      "scale": "wide",
+      "world": "Keçe sınıf: lacivert tahta, solda Hoca, sağda Selin",
+      "actor": "hoca-soru",
+      "before": "Tahtada Ay: 7 kg yazar, Hoca çenesini tutar.",
+      "action": "Hoca parmağını kaldırıp sorar, Selin defterini açar.",
+      "after": "Hoca tahtayı gösterir, Selin not alır.",
+      "reveal_frame": 4,
+      "settle_frame": 90,
+      "transition_motive": "Selin'in cevabı Hoca'nın sorusuna yol açar.",
+      "focal_bbox": [
+        0.09,
+        0.1,
+        0.82,
+        0.3
+      ],
+      "text_elements": [
+        {
+          "text": "Dünya: 42 kg",
+          "role": "headline",
+          "font_px": 104,
+          "bbox": [
+            0.16,
+            0.18,
+            0.68,
+            0.06
+          ]
+        },
+        {
+          "text": "Ay: 7 kg",
+          "role": "headline",
+          "font_px": 104,
+          "bbox": [
+            0.26,
+            0.29,
+            0.48,
+            0.06
+          ]
+        }
+      ]
+    }
+  ]
+}

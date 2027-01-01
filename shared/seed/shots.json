@@ -1,0 +1,28 @@
+{
+  "story": {
+    "anchor": "ornek-hikaye",
+    "style_direction": "Düz 2D; her çekim farklı mekanizma ve dünyada anlatılır (örnek)",
+    "throughline": "Tek bir sorun/veri açılıştan kapanışa sürer; çekimlerin dünyası, ölçeği ve kamerası değişir."
+  },
+  "titles": {},
+  "shots": [
+    {
+      "id": "example",
+      "word_index": 0,
+      "expect": "Bu",
+      "beat": null,
+      "family": "metaphor",
+      "scale": "medium",
+      "world": "Koyu zeminde kayan kırmızı bir yuvarlak (örnek yer tutucu dünya)",
+      "actor": "example-token",
+      "before": "Ekran boş koyu zemin.",
+      "action": "Kırmızı yuvarlak belirir ve soldan sağa kayar.",
+      "after": "Yuvarlak sağda durur.",
+      "reveal_frame": 3,
+      "settle_frame": 40,
+      "transition_motive": "Açılış çekimi; ilk anlamlı olay 1.5 sn içinde görünür.",
+      "focal_bbox": [0.07, 0.3, 0.86, 0.4],
+      "text_elements": []
+    }
+  ]
+}

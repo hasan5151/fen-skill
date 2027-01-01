@@ -1,0 +1,73 @@
+{
+  "marka": "Muhammed Hoca Sıfır Hata",
+  "marka_ust": "MUHAMMED HOCA",
+  "marka_alt": "SIFIR HATA",
+  "hesap": "@muhammed.hoca_fen_fizik",
+  "ders": "FEN BİLİMLERİ",
+  "ders_kucuk": "fen bilimleri",
+  "slogan": "YENİ NESİL SORULAR",
+  "imza": "HEDEF: SIFIR HATA",
+  "not_basligi": "Sıfır Hata Notu",
+  "not_alt": "Bu şıkkı seçtiysen:",
+  "renkler": {
+    "koyu": "#0E3B43",
+    "koyu_2": "#14505A",
+    "zemin": "#F4F6F1",
+    "kagit": "#FFFFFF",
+    "sari": "#F5B700",
+    "sari_koyu": "#B7791F",
+    "mercan": "#D94B3D",
+    "yesil": "#1E8E5A",
+    "yesil_zemin": "#E3F3EA",
+    "metin": "#1F2A30",
+    "gri": "#6B7780",
+    "cizgi": "#D5DBD3",
+    "bilgi_zemin": "#FFF6DC",
+    "bilgi_kenar": "#F2D27A",
+    "pastel": {
+      "mavi": [
+        "#DCEBF7",
+        "#9CC3E6"
+      ],
+      "seftali": [
+        "#FBE3D3",
+        "#EDB28F"
+      ],
+      "nane": [
+        "#DFF2E6",
+        "#97D1AE"
+      ],
+      "lila": [
+        "#E9E2F5",
+        "#B9A7DD"
+      ],
+      "sari": [
+        "#FFF1C7",
+        "#EFCB6A"
+      ],
+      "gri": [
+        "#ECEFEA",
+        "#B8C0B5"
+      ]
+    }
+  },
+  "tur_etiketleri": {
+    "anahtar": {
+      "metin": "ANAHTAR SORU",
+      "renk": "#0E3B43"
+    },
+    "ikiz": {
+      "metin": "ÇIKMIŞ SORU İKİZİ",
+      "renk": "#D94B3D"
+    },
+    "ozgun": {
+      "metin": "ÖZGÜN SORU",
+      "renk": "#B7791F"
+    },
+    "aday": {
+      "metin": "{yil} ADAY SORUSU",
+      "renk": "#1E8E5A"
+    }
+  },
+  "not_alt_yazili": "Puan kaybettiren hatalar:"
+}

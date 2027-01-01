@@ -1,0 +1,269 @@
+[
+ {
+  "no": 7,
+  "bolum": 2,
+  "tur": "anahtar",
+  "zorluk": 3,
+  "hedef_sn": 65,
+  "baglam": [
+   "Sıvı basıncı, sıvının derinliğine ve yoğunluğuna bağlıdır.",
+   "Farklı biçimli K, L ve M kaplarına aynı sıvı şekildeki yüksekliklere kadar konuluyor."
+  ],
+  "gorsel": {
+   "cizim": "sivi_kaplari",
+   "args": {
+    "kaplar": [
+     {
+      "bicim": "dik",
+      "gen": 52,
+      "yuk": 120,
+      "sivi": 96,
+      "sivi_malzeme": "su",
+      "etiket": "K"
+     },
+     {
+      "bicim": "genis_taban",
+      "gen": 84,
+      "yuk": 120,
+      "sivi": 64,
+      "sivi_malzeme": "su",
+      "etiket": "L"
+     },
+     {
+      "bicim": "dar_taban",
+      "gen": 84,
+      "yuk": 120,
+      "sivi": 96,
+      "sivi_malzeme": "su",
+      "etiket": "M"
+     }
+    ],
+    "bosluk": 20
+   }
+  },
+  "kok": "Buna göre kapların tabanında oluşan sıvı basınçları P_{K}, P_{L} ve P_{M} arasındaki ilişki nedir?",
+  "siklar": {
+   "A": "P_{K} = P_{M} > P_{L}",
+   "B": "P_{L} > P_{K} > P_{M}",
+   "C": "P_{K} = P_{L} = P_{M}",
+   "D": "P_{M} > P_{K} > P_{L}"
+  },
+  "dogru": "A",
+  "cozum": [
+   "Kaplardaki sıvı aynı olduğundan tabandaki basınç yalnız sıvının derinliğine bağlıdır.",
+   "K ve M'de sıvı yüksekliği eşit, L'de daha azdır.",
+   "Kabın biçimi ve sıvının miktarı basıncı değiştirmez.",
+   "P_{K} = P_{M} > P_{L} olur."
+  ],
+  "hatalar": {
+   "B": "Tabanı geniş kapta basıncın daha büyük olduğunu sanmış olabilirsin.",
+   "C": "Aynı sıvı olduğu için derinlik farkını hesaba katmamış olabilirsin.",
+   "D": "Basıncı sıvının miktarına bağlayıp en çok sıvının M'de olduğunu kullanmış olabilirsin."
+  },
+  "kontrol": "h = {'K': 96, 'L': 64, 'M': 96}           # sıvı yükseklikleri (aynı sıvı)\ndogru_mu = h['K'] == h['M'] > h['L']\nDOGRU, HATALAR = yargi_sec({\n    'A': (dogru_mu, 'Aynı sıvıda basınç derinliğe bağlıdır; K ve M eşit derinlikte, L sığdır.'),\n    'B': (h['L'] > h['K'] > h['M'], 'Taban genişliği sıvı basıncını belirlemez.'),\n    'C': (h['K'] == h['L'] == h['M'], 'Derinlikler eşit değildir.'),\n    'D': (h['M'] > h['K'] > h['L'], 'Sıvı miktarı basıncı değiştirmez; K ve M eşit derinliktedir.'),\n})"
+ },
+ {
+  "no": 8,
+  "bolum": 2,
+  "tur": "ikiz",
+  "zorluk": 4,
+  "hedef_sn": 95,
+  "ikiz_kaynak": {
+   "yil": 2025,
+   "soru_no": 8,
+   "kitapcik": "A",
+   "kazanim": "F.8.3.1.2",
+   "kaynak": "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/06/lgss/2025sayisal.pdf",
+   "dusunme_yolu": "Bir değişkenin sıvı basıncına etkisini ölçmek için yalnız o değişkeni değiştirip ötekileri sabit tutan düzeneği seçme."
+  },
+  "baglam": [
+   "Bir öğrenci, sıvının derinliğinin sıvı basıncına etkisini belirlemek için iki düzenek hazırlıyor. 1. düzenekte bir kaba 200 mL su koyup kabın yan yüzeyine bir basınçölçer takıyor."
+  ],
+  "gorsel": {
+   "cizim": "sivi_kaplari",
+   "args": {
+    "kaplar": [
+     {
+      "bicim": "dik",
+      "gen": 84,
+      "yuk": 130,
+      "sivi": 86,
+      "sivi_malzeme": "su",
+      "sivi_ad": "200 mL su",
+      "etiket": "1. düzenek",
+      "olcerler": [
+       {
+        "h": 30,
+        "taraf": "sag"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "kok": "Buna göre öğrencinin hazırlayacağı 2. düzenek aşağıdakilerden hangisi gibi olmalıdır?",
+  "siklar": {
+   "A": "Aynı kaba 200 mL zeytinyağı konulmalı, basınçölçer aynı yere takılmalıdır.",
+   "B": "Aynı kaba 300 mL su konulmalı, basınçölçer aynı yere takılmalıdır.",
+   "C": "Aynı kaba 300 mL zeytinyağı konulmalı, basınçölçer aynı yere takılmalıdır.",
+   "D": "Tabanı daha geniş bir kaba 200 mL su konulmalı, basınçölçer aynı yükseklikte takılmalıdır."
+  },
+  "dogru": "B",
+  "cozum": [
+   "Bağımsız değişken derinlik olduğundan yalnız basınçölçerin sıvı yüzeyine uzaklığı değişmelidir.",
+   "Aynı kaba daha çok su konulunca ölçerin bulunduğu yerdeki derinlik artar; sıvı ve kap aynı kalır.",
+   "Zeytinyağı kullanmak yoğunluğu da değiştirir; geniş kap kullanmak kabı ve su seviyesini değiştirir.",
+   "Doğru düzenek B'dir."
+  ],
+  "hatalar": {
+   "A": "Derinlik yerine sıvının cinsini (yoğunluğu) değiştiren düzeneği seçmiş olabilirsin.",
+   "C": "Derinlikle birlikte sıvının cinsini de değiştirip iki değişkeni birden değiştirmiş olabilirsin.",
+   "D": "Kabı değiştirince hem kabın hem su seviyesinin değiştiğini gözden kaçırmış olabilirsin."
+  },
+  "kontrol": "DOGRU, HATALAR = yargi_sec({\n    'A': (False, \"Sıvının cinsi değişir, derinlik aynı kalır: yoğunluğun etkisi ölçülür.\"),\n    'B': (True, \"Yalnız derinlik değişir; sıvı ve kap aynıdır.\"),\n    'C': (False, \"Hem derinlik hem sıvının cinsi değişir; sonuç ayırt edilemez.\"),\n    'D': (False, \"Kap değişir ve su seviyesi düşer; iki değişken birden değişir.\"),\n})"
+ },
+ {
+  "no": 9,
+  "bolum": 2,
+  "tur": "ozgun",
+  "zorluk": 4,
+  "hedef_sn": 100,
+  "dayanak": "2020-15: sıvı basıncının derinlikle artmasının günlük hayattaki sonuçları",
+  "baglam": [
+   "Beş katlı bir binanın dairelerine su, çatıdaki depodan borularla geliyor. Depo ile borulardaki su durgunken her kattaki musluk aynı anda tamamen açılıyor."
+  ],
+  "gorsel": {
+   "betik": "gorseller/s009.py"
+  },
+  "baglam_sonra": [
+   "Buna göre;",
+   "I. Birim zamanda en çok su 5. kattaki musluktan akar.",
+   "II. Depodaki su azaldıkça bütün musluklardaki su basıncı azalır.",
+   "III. Depodaki su yüksekliği aynı kalmak koşuluyla depo daha yükseğe taşınırsa 1. kattaki musluktaki su basıncı artar."
+  ],
+  "kok": "yargılarından hangileri doğrudur?",
+  "siklar": {
+   "A": "Yalnız II",
+   "B": "I ve II",
+   "C": "I ve III",
+   "D": "II ve III"
+  },
+  "dogru": "D",
+  "cozum": [
+   "Musluktaki basınç, depodaki su yüzeyinin musluğa göre yüksekliğine (derinliğe) bağlıdır.",
+   "I. 5. kat su yüzeyine en yakın kattır; basınç en az, akan su en azdır: yanlış.",
+   "II. Su azaldıkça yüzey alçalır, her musluğun derinliği azalır: doğru.",
+   "III. Depo yükselince 1. kattaki musluğun su yüzeyine uzaklığı artar: doğru."
+  ],
+  "hatalar": {
+   "A": "Deponun yükseltilmesinin musluğun derinliğini artırdığını gözden kaçırmış olabilirsin.",
+   "B": "Depoya yakın olan musluktan daha çok su akacağını sanmış olabilirsin.",
+   "C": "Depoya yakın musluğu güçlü sanmış, su azalınca basıncın düştüğünü kaçırmış olabilirsin."
+  },
+  "kontrol": "yuzey = 230                              # deponun su yüzeyi (yerden, göreli)\nmusluk = {1: 18, 3: 98, 5: 178}          # muslukların yerden yükseklikleri\nderinlik = {k: yuzey - v for k, v in musluk.items()}\nI = max(derinlik, key=derinlik.get) == 5\nII = all((yuzey - 20) - v < yuzey - v for v in musluk.values())\nIII = (yuzey + 40) - musluk[1] > derinlik[1]\nDOGRU = sik(oncul(I=I, II=II, III=III))\nHATALAR = {\n    'A': sik(oncul('II')),         # III'ü görmemiş\n    'B': sik(oncul('I', 'II')),    # depoya yakın musluğu güçlü sanmış, III'ü kaçırmış\n    'C': sik(oncul('I', 'III')),   # I yanılgısı, II'yi kaçırmış\n}"
+ },
+ {
+  "no": 10,
+  "bolum": 2,
+  "tur": "aday",
+  "zorluk": 4,
+  "hedef_sn": 100,
+  "aday_dayanak": "örnek 2023-2024_2-03 (baraj kesiti) ve 2026-12 tablolu şık biçimi; eğilim: sıvı basıncında günlük hayat yorumu",
+  "baglam": [
+   "Bir mühendis, aynı tür suyla dolu iki baraj gölünü inceliyor. K gölü dar ve 30 m derinliğinde, L gölü geniş ve 20 m derinliğindedir. Mühendis, her iki barajın gövdesinin tabana yakın kısmının üst kısmından daha kalın yapıldığını görüyor."
+  ],
+  "gorsel": {
+   "cizim": "sivi_kaplari",
+   "args": {
+    "olcu": true,
+    "bosluk": 14,
+    "kaplar": [
+     {
+      "bicim": "dik",
+      "gen": 42,
+      "yuk": 120,
+      "sivi": 108,
+      "sivi_malzeme": "su",
+      "etiket": "K gölü",
+      "olcu": "30 m"
+     },
+     {
+      "bicim": "dik",
+      "gen": 94,
+      "yuk": 120,
+      "sivi": 72,
+      "sivi_malzeme": "su",
+      "etiket": "L gölü",
+      "olcu": "20 m"
+     }
+    ]
+   }
+  },
+  "kok": "Buna göre baraj göllerinin tabanındaki su basıncı ve gövdenin alt kısmının kalın yapılmasının nedeni aşağıdakilerin hangisinde doğru verilmiştir?",
+  "sik_basliklari": [
+   "Tabandaki su basıncı",
+   "Gövdenin altta kalın olmasının nedeni"
+  ],
+  "siklar": {
+   "A": "K'de daha büyük | Derinlik arttıkça su basıncının artması",
+   "B": "L'de daha büyük | Su miktarı arttıkça su basıncının artması",
+   "C": "K'de daha büyük | Suyun yüzeye yakın kısımda daha hızlı hareket etmesi",
+   "D": "İkisinde eşit | Derinlik arttıkça su basıncının artması"
+  },
+  "dogru": "A",
+  "cozum": [
+   "Aynı suda tabandaki basınç derinliğe bağlıdır; K daha derin olduğundan basınç K'de büyüktür.",
+   "Gölün genişliği ve su miktarı basıncı belirlemez.",
+   "Derinlik arttıkça basınç arttığından gövdeye en büyük kuvvet alt kısımda etki eder.",
+   "Bu yüzden gövde altta kalın yapılır; doğru şık A'dır."
+  ],
+  "hatalar": {
+   "B": "Basıncı su miktarına bağlayıp geniş gölü daha etkili sanmış olabilirsin.",
+   "C": "Basıncı doğru karşılaştırıp kalın gövdeyi yanlış bir nedene bağlamış olabilirsin.",
+   "D": "Aynı su olduğu için derinlik farkını hesaba katmamış olabilirsin."
+  },
+  "kontrol": "hK, hL = 30, 20\ntaban = 'K\\'de daha büyük' if hK > hL else ('L\\'de daha büyük' if hL > hK else 'İkisinde eşit')\ndogru_metin = taban + ' | Derinlik arttıkça su basıncının artması'\nDOGRU = sik(dogru_metin)\nHATALAR = {\n    'B': sik('L\\'de daha büyük | Su miktarı arttıkça su basıncının artması'),        # miktar yanılgısı\n    'C': sik('K\\'de daha büyük | Suyun yüzeye yakın kısımda daha hızlı hareket etmesi'),  # yanlış gerekçe\n    'D': sik('İkisinde eşit | Derinlik arttıkça su basıncının artması'),           # derinliği görmemiş\n}"
+ },
+ {
+  "no": 11,
+  "bolum": 2,
+  "tur": "ikiz",
+  "zorluk": 4,
+  "hedef_sn": 110,
+  "tam_sayfa": true,
+  "ikiz_kaynak": {
+   "yil": 2024,
+   "soru_no": 11,
+   "kitapcik": "A",
+   "kazanim": "F.8.3.1.2",
+   "kaynak": "https://cdn.eba.gov.tr/yardimcikaynaklar/2024/06/lgs/2024sayisal.pdf",
+   "dusunme_yolu": "Bir hipotezi test etmek için yalnız o değişkenin farklı, ötekilerin aynı olduğu düzeneği ve ona uygun ölçüm sonucunu seçme."
+  },
+  "baglam": [
+   "Bir öğrenci \"Sıvı basıncı, sıvının bulunduğu kabın biçimine bağlı değildir.\" hipotezini test etmek istiyor. Bunun için kaplara sıvı koyup kapların yan yüzeylerine taktığı basınçölçerlerin gösterdiği değerleri kaydediyor. Her düzenekteki kaplarda sıvı yüksekliği aynıdır."
+  ],
+  "gorsel": {
+   "betik": "gorseller/s011.py"
+  },
+  "kok": "Buna göre öğrencinin hipotezini destekleyen düzenek ve ölçüm sonucu aşağıdakilerden hangisidir?",
+  "siklar": {
+   "A": "1. düzenek",
+   "B": "2. düzenek",
+   "C": "3. düzenek",
+   "D": "4. düzenek"
+  },
+  "dogru": "C",
+  "cozum": [
+   "Hipotezi test etmek için kapların biçimi farklı, sıvı ve ölçerin derinliği aynı olmalıdır.",
+   "1. ve 2. düzenekte kaplar aynı biçimdedir; biçimin etkisi sınanmaz.",
+   "4. düzenekte kap biçimiyle birlikte ölçerin derinliği de farklıdır.",
+   "3. düzenekte biçim farklı, derinlik aynı ve basınçlar eşittir: hipotez desteklenir."
+  ],
+  "hatalar": {
+   "A": "Derinliğin etkisini gösteren düzeneği kap biçimiyle ilgili sanmış olabilirsin.",
+   "B": "Sıvının cinsinin (yoğunluğun) etkisini gösteren düzeneği seçmiş olabilirsin.",
+   "D": "Kap biçimiyle birlikte ölçerin derinliğinin de değiştiğini gözden kaçırmış olabilirsin."
+  },
+  "kontrol": "# (biçim1, biçim2, sıvı1, sıvı2, derinlik1, derinlik2, ölçüm1, ölçüm2)\nd = {'1. düzenek': ('dik', 'dik', 'su', 'su', 30, 60, 3, 6),\n     '2. düzenek': ('dik', 'dik', 'su', 'yag', 60, 60, 6, 5),\n     '3. düzenek': ('genis', 'dar', 'su', 'su', 60, 60, 6, 6),\n     '4. düzenek': ('genis', 'dar', 'su', 'su', 40, 60, 4, 6)}\ndestekler = lambda b1, b2, s1, s2, h1, h2, p1, p2: b1 != b2 and s1 == s2 and h1 == h2 and p1 == p2\nuyan = [ad for ad, v in d.items() if destekler(*v)]\nDOGRU = sik(tek(uyan))\nHATALAR = {\n    'A': sik('1. düzenek'),   # derinlik etkisini biçim etkisi sanmış\n    'B': sik('2. düzenek'),   # yoğunluk etkisini seçmiş\n    'D': sik('4. düzenek'),   # iki değişkenin birlikte değiştiğini görmemiş\n}"
+ }
+]

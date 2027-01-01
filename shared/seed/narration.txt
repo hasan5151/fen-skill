@@ -1,0 +1,5 @@
+# Örnek anlatım. Boş satır = yeni bölüm, '#' satırları yorum, {söylenen|ekranda görünen} = {yüz pascal|100 Pa}.
+# İlk cümle videonun başlığını söyler.
+Bu bir örnek cümledir, kendi senaryonla değiştir.
+
+İkinci bölüm burada başlar.

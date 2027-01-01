@@ -1,0 +1,37 @@
+{
+ "konu": "Basınç",
+ "sinif": "8. SINIF",
+ "sinav": "LGS 2027",
+ "aday_yili": 2027,
+ "anahtar_kelime": "BASINÇ",
+ "soru_sayisi": 20,
+ "dagilim": {
+  "anahtar": 5,
+  "ikiz": 5,
+  "ozgun": 6,
+  "aday": 4
+ },
+ "bolumler": [
+  {
+   "no": 1,
+   "baslik": "Katı Basıncı"
+  },
+  {
+   "no": 2,
+   "baslik": "Sıvı Basıncı"
+  },
+  {
+   "no": 3,
+   "baslik": "Açık Hava Basıncı ve Pascal İlkesi"
+  },
+  {
+   "no": 4,
+   "baslik": "Basınç Deneyleri ve Uygulamaları"
+  }
+ ],
+ "duzen": "fen",
+ "karusel_slayt_soru": 1,
+ "karusel_sayfalari": null,
+ "karusel_sorular": null,
+ "hashtagler": null
+}

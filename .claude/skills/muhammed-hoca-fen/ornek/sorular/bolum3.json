@@ -1,0 +1,173 @@
+[
+ {
+  "no": 12,
+  "bolum": 3,
+  "tur": "anahtar",
+  "zorluk": 3,
+  "hedef_sn": 60,
+  "baglam": [
+   "Bir öğrenci, ağzına kadar suyla doldurduğu bardağın ağzını bir kartonla kapatıyor (Şekil I). Kartonu eliyle tutarak bardağı ters çeviriyor ve elini çekiyor. Kartonun düşmediğini ve suyun dökülmediğini gözlemliyor (Şekil II)."
+  ],
+  "gorsel": {
+   "betik": "gorseller/s012.py"
+  },
+  "kok": "Bu gözlem aşağıdakilerden hangisiyle açıklanır?",
+  "siklar": {
+   "A": "Islak kartonun bardağın ağzına yapışması",
+   "B": "Açık hava basıncının kartona alttan kuvvet uygulaması",
+   "C": "Bardaktaki suyun kartonu yukarı doğru itmesi",
+   "D": "Bardak ters çevrilince suyun ağırlığının ortadan kalkması"
+  },
+  "dogru": "B",
+  "cozum": [
+   "Bardak ters çevrilince su, kartona aşağı doğru kuvvet uygular.",
+   "Kartonun altındaki hava da kartona her yönden, dolayısıyla alttan yukarı doğru basınç uygular.",
+   "Açık hava basıncının kartona uyguladığı kuvvet suyun ağırlığından büyük olduğu için karton düşmez.",
+   "Gözlem açık hava basıncıyla açıklanır."
+  ],
+  "hatalar": {
+   "A": "Gözlemi yapışmayla açıklayıp havanın basınç uyguladığını gözden kaçırmış olabilirsin.",
+   "C": "Ters bardakta suyun kartona aşağı doğru kuvvet uyguladığını gözden kaçırmış olabilirsin.",
+   "D": "Ağırlığın cismin konumuna göre ortadan kalkabileceğini sanmış olabilirsin."
+  },
+  "kontrol": "DOGRU, HATALAR = yargi_sec({\n    'A': (False, \"Kartonu tutan yapışma değil, havanın alttan uyguladığı basınçtır.\"),\n    'B': (True, \"Açık hava basıncı kartona alttan kuvvet uygular ve suyun ağırlığını dengeler.\"),\n    'C': (False, \"Ters bardakta su kartonu aşağı iter.\"),\n    'D': (False, \"Suyun ağırlığı konuma göre değişmez.\"),\n})"
+ },
+ {
+  "no": 13,
+  "bolum": 3,
+  "tur": "ikiz",
+  "zorluk": 4,
+  "hedef_sn": 85,
+  "ikiz_kaynak": {
+   "yil": 2020,
+   "soru_no": 15,
+   "kitapcik": "A",
+   "kazanim": "F.8.3.1.3",
+   "kaynak": "https://cdn.eba.gov.tr/icerik/2020/06/2020_sayisal_bolum_a.pdf",
+   "dusunme_yolu": "Günlük hayattaki durumlardan hangilerinin verilen basınç ilkesiyle açıklandığını, öteki ilkeyle açıklananlardan ayırma."
+  },
+  "baglam": [
+   "Kapalı kaptaki sıvılar, üzerlerine uygulanan basıncı her yöne ve aynı büyüklükte iletir (Pascal ilkesi)."
+  ],
+  "baglam_sonra": [
+   "Buna göre;",
+   "I. Otomobilin fren pedalına basılınca tekerleklerdeki fren parçalarının sıkışması,",
+   "II. Şehre su dağıtan su depolarının yüksek tepelere yapılması,",
+   "III. Barajların gövdesinin tabana yakın kısmının daha kalın yapılması"
+  ],
+  "kok": "durumlarından hangileri bu ilkeyle açıklanır?",
+  "siklar": {
+   "A": "Yalnız I",
+   "B": "I ve II",
+   "C": "I ve III",
+   "D": "I, II ve III"
+  },
+  "dogru": "A",
+  "cozum": [
+   "I. Pedala uygulanan basınç fren sıvısıyla tekerleklere aynen iletilir: Pascal ilkesi.",
+   "II. Yüksekteki depo, evlerdeki musluklarda derinliği ve basıncı artırır: derinlik etkisi.",
+   "III. Derinlik arttıkça su basıncı arttığı için gövde altta kalındır: derinlik etkisi.",
+   "Yalnız I bu ilkeyle açıklanır."
+  ],
+  "hatalar": {
+   "B": "Su deposunun yüksekte olmasını Pascal ilkesiyle açıklamış olabilirsin; o derinlik etkisidir.",
+   "C": "Barajın altta kalın olmasını Pascal ilkesiyle açıklamış olabilirsin; o derinlik etkisidir.",
+   "D": "Sıvı basıncıyla ilgili her durumu Pascal ilkesine bağlamış olabilirsin."
+  },
+  "kontrol": "ilke = {'I': 'pascal', 'II': 'derinlik', 'III': 'derinlik'}\nI, II, III = (ilke[k] == 'pascal' for k in ('I', 'II', 'III'))\nDOGRU = sik(oncul(I=I, II=II, III=III))\nHATALAR = {\n    'B': sik(oncul('I', 'II')),        # depoyu Pascal sanmış\n    'C': sik(oncul('I', 'III')),       # barajı Pascal sanmış\n    'D': sik(oncul('I', 'II', 'III')), # hepsini Pascal sanmış\n}"
+ },
+ {
+  "no": 14,
+  "bolum": 3,
+  "tur": "ozgun",
+  "zorluk": 4,
+  "hedef_sn": 95,
+  "baglam": [
+   "Bir oto servisinde kullanılan hidrolik kaldırma sisteminde, birbirine bağlı iki silindirde sıvı bulunmaktadır. Küçük pistona F kuvveti uygulandığında büyük pistonun üzerindeki otomobil yavaşça yükselmektedir. Sürtünmeler önemsenmemektedir."
+  ],
+  "gorsel": {
+   "betik": "gorseller/s014.py"
+  },
+  "baglam_sonra": [
+   "Buna göre;",
+   "I. Küçük pistonun sıvıya uyguladığı basınç, büyük pistonun altındaki sıvıya da aynen iletilir.",
+   "II. Sıvının büyük pistona uyguladığı kuvvet, küçük pistona uygulanan F kuvvetinden büyüktür.",
+   "III. Otomobilin yükseldiği yol, küçük pistonun aşağı indiği yoldan fazladır."
+  ],
+  "kok": "yargılarından hangileri doğrudur?",
+  "siklar": {
+   "A": "Yalnız I",
+   "B": "Yalnız II",
+   "C": "I ve II",
+   "D": "I ve III"
+  },
+  "dogru": "C",
+  "cozum": [
+   "I. Kapalı kaptaki sıvı basıncı her yöne aynen iletir: doğru.",
+   "II. Aynı basınç daha büyük yüzeye etki ettiğinden büyük pistondaki kuvvet daha büyüktür: doğru.",
+   "III. Küçük pistonun ittiği sıvı geniş silindirde daha az yükselir; otomobil daha az yol alır: yanlış.",
+   "Kuvvetten kazanç, yoldan kayıpla sağlanır; doğru yargılar I ve II'dir."
+  ],
+  "hatalar": {
+   "A": "Aynı basıncın büyük yüzeye daha büyük kuvvet uyguladığını gözden kaçırmış olabilirsin.",
+   "B": "Basıncın sıvı tarafından aynen iletildiğini gözden kaçırmış olabilirsin.",
+   "D": "Kuvvetten kazanırken yoldan da kazanıldığını sanmış olabilirsin."
+  },
+  "kontrol": "A1, A2, F = 1, 6, 10                  # göreli yüzey alanları ve kuvvet\nP = Rational(F, A1); F2 = P * A2      # basınç aynen iletilir\ninis = 6; cikis = Rational(inis * A1, A2)  # aynı hacim sıvı\nI = True\nII = F2 > F\nIII = cikis > inis\nDOGRU = sik(oncul(I=I, II=II, III=III))\nHATALAR = {\n    'A': sik(oncul('I')),         # kuvvet kazancını görmemiş\n    'B': sik(oncul('II')),        # basıncın aynen iletildiğini görmemiş\n    'D': sik(oncul('I', 'III')),  # yoldan da kazanıldığını sanmış, II'yi kaçırmış\n}"
+ },
+ {
+  "no": 15,
+  "bolum": 3,
+  "tur": "aday",
+  "zorluk": 4,
+  "hedef_sn": 85,
+  "aday_dayanak": "Kazanım F.8.3.1.2 (açık hava basıncı örneklenir); 'kesinlikle' kökü 2026-1, 2025-2; tablolu gözlem biçimi 2023-6",
+  "baglam": [
+   "Bir öğrenci, deniz kenarında kapağını sıkıca kapattığı boş bir plastik şişeyle yüksek bir dağın tepesine çıkıyor. Sonra yeniden deniz kenarına iniyor. Hava sıcaklığının bu süre boyunca değişmediği biliniyor. Gözlemleri tablodaki gibidir."
+  ],
+  "gorsel": {
+   "cizim": "tablo",
+   "args": {
+    "basliklar": [
+     "Bulunduğu yer",
+     "Şişe"
+    ],
+    "satirlar": [
+     [
+      "Deniz kenarı",
+      "Normal"
+     ],
+     [
+      "Dağın tepesi",
+      "Şişkin"
+     ],
+     [
+      "Yeniden deniz kenarı",
+      "Normal"
+     ]
+    ],
+    "boyut": 13.5
+   }
+  },
+  "kok": "Bu gözlemlerle ilgili aşağıdakilerden hangisi __kesinlikle__ doğrudur?",
+  "siklar": {
+   "A": "Dağın tepesinde şişedeki hava miktarı artmıştır.",
+   "B": "Dağın tepesinde açık hava basıncı deniz kenarındakinden azdır.",
+   "C": "Şişenin şişmesinin nedeni şişedeki havanın ısınmasıdır.",
+   "D": "Deniz kenarında şişedeki havanın basıncı açık hava basıncından büyüktür."
+  },
+  "dogru": "B",
+  "cozum": [
+   "Kapak kapalı olduğundan şişedeki hava miktarı değişmez; sıcaklık da değişmemiştir.",
+   "Şişe dağın tepesinde şiştiğine göre dışarıdaki hava şişeye daha az basınç uygulamaktadır.",
+   "Aşağı inince şişe eski hâline döner; açık hava basıncı yeniden artmıştır.",
+   "Kesin olan: dağın tepesinde açık hava basıncı daha azdır."
+  ],
+  "hatalar": {
+   "A": "Kapağı kapalı şişeye hava girebileceğini sanmış olabilirsin.",
+   "C": "Sıcaklığın değişmediği bilgisini gözden kaçırmış olabilirsin.",
+   "D": "Deniz kenarında şişe normal göründüğü hâlde içerideki basıncı büyük sanmış olabilirsin."
+  },
+  "kontrol": "DOGRU, HATALAR = yargi_sec({\n    'A': (False, \"Kapak kapalı; hava miktarı değişmez.\"),\n    'B': (True, \"Şişe yalnız dışarıdaki basınç azaldığında şişer; tepede açık hava basıncı azdır.\"),\n    'C': (False, \"Sıcaklık değişmemiştir.\"),\n    'D': (False, \"Kapak deniz kenarında kapatıldığından içerideki ve dışarıdaki basınç eşittir.\"),\n})"
+ }
+]

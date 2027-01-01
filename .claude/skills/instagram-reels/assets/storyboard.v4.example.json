@@ -1,0 +1,826 @@
+{
+ "project": {
+  "title": "Balon duvara neden yapışıyor?",
+  "language": "tr-TR",
+  "animation_dimension": "2d",
+  "fps": 30,
+  "resolution": {
+   "width": 1080,
+   "height": 1920
+  },
+  "narrative_mode": "explainer",
+  "style_direction": "Çıkartma stili (animation-styles 51, kit shared/remotion/sticker.tsx). Renk anlamı sabit: artı yük mercan, eksi yük mavi, balon sarı, saç kahve, duvar krem; yeşil yalnızca doğru, mercan çarpı yanlış.",
+  "throughline": "Aynı sarı balon filmin ipliği: saça sürtülünce saçtan üç eksi yük alır (fazla eksi), saçı çeker ve bırakınca teller birbirini iter; duvara tutulunca duvarın nötr yük çiftlerinde eksiler geri kayar, balona bakan yüzde artı ağır basar; yakın çekme uzak itmeyi yener ve balon yapışır; fazla yük kaçınca düşer; aynı balon kâğıt parçalarını da çeker, kapanışta yapıştırıcı değil yüklerin tuttuğu gösterilir."
+ },
+ "scenes": [
+  {
+   "id": "acilis",
+   "start_s": 0.0,
+   "end_s": 4.733333333333333,
+   "spoken_text": "Balon duvara neden yapışıyor? Cevap, duvarın içinde saklı.",
+   "visual_goal": "Başlık yukarı çıkar; sarı balon duvara \"şak\" diye yapışıp sallanır, köşeye pembe ? yıldızı çakılır, duvarın üstüne büyüteç yapışır ve içinde artı-eksi yük çiftleri belirir.",
+   "focal_object": "sari-balon",
+   "before_state": "Kapak: \"Balon duvara neden / yapışıyor?\" başlığı ve duvara yaslanmış balon çizimi 0. karede tam.",
+   "semantic_action": "Başlık yukarı çıkar; sarı balon duvara \"şak\" diye yapışıp sallanır, köşeye pembe ? yıldızı çakılır, duvarın üstüne büyüteç yapışır ve içinde artı-eksi yük çiftleri belirir.",
+   "after_state": "Duvara yapışık balon, ? yıldızı ve duvarın içini gösteren büyüteçte dört yük çifti.",
+   "composition": "Kimlik açılışı (duvara yaslanmış düz mercan balon çizimi), ardından mavi çıkartma sahnesi: sağda krem tuğla duvar, ona yapışık sarı balon",
+   "layout_signature": "acilis-layout",
+   "caption_mode": "speech-aligned phrase captions, active word highlighted",
+   "story_anchor": "sari-balon-ve-yukler",
+   "narrative_phase": "setup",
+   "handoff_from_previous": "Açılış",
+   "visible_consequence": "Duvara yapışık balon, ? yıldızı ve duvarın içini gösteren büyüteçte dört yük çifti.",
+   "focal_bbox": [
+    0.315,
+    0.125,
+    0.685,
+    0.625
+   ],
+   "hook_event_visible": true,
+   "outcome_demonstrated": false,
+   "shot_family": "environment",
+   "camera_scale": "wide",
+   "visual_world": "Kimlik açılışı (duvara yaslanmış düz mercan balon çizimi), ardından mavi çıkartma sahnesi: sağda krem tuğla duvar, ona yapışık sarı balon",
+   "primary_actor_id": "sari-balon",
+   "keyframe_proof": {
+    "before": "Kapak: \"Balon duvara neden / yapışıyor?\" başlığı ve duvara yaslanmış balon çizimi 0. karede tam.",
+    "action": "Başlık yukarı çıkar; sarı balon duvara \"şak\" diye yapışıp sallanır, köşeye pembe ? yıldızı çakılır, duvarın üstüne büyüteç yapışır ve içinde artı-eksi yük çiftleri belirir.",
+    "after": "Duvara yapışık balon, ? yıldızı ve duvarın içini gösteren büyüteçte dört yük çifti."
+   },
+   "proof_of_result": "Duvara yapışık balon, ? yıldızı ve duvarın içini gösteren büyüteçte dört yük çifti.",
+   "transition_motive": "Açılış: başlık tamamen kaybolunca (1,15 sn) balon duvara yapışır; altyazı da o andan sonra gelir.",
+   "narration_cue_s": 0.0,
+   "reveal_frame": 38,
+   "settle_frame": 125,
+   "exit_frame": 141,
+   "motion_beats": [
+    {
+     "at_s": 0.0,
+     "end_s": 4.433,
+     "kind": "semantic",
+     "actor": "sari-balon",
+     "action": "Başlık yukarı çıkar; sarı balon duvara \"şak\" diye yapışıp sallanır, köşeye pembe ? yıldızı çakılır, duvarın üstüne büyüteç yapışır ve içinde artı-eksi yük çiftleri belirir.",
+     "meaning": "Duvara yapışık balon, ? yıldızı ve duvarın içini gösteren büyüteçte dört yük çifti.",
+     "property_change": "Kapak: \"Balon duvara neden / yapışıyor?\" başlığı ve duvara yaslanmış balon çizimi 0. karede tam. -> Duvara yapışık balon, ? yıldızı ve duvarın içini gösteren büyüteçte dört yük çifti."
+    }
+   ],
+   "text_elements": [
+    {
+     "text": "?",
+     "role": "support",
+     "font_px": 130,
+     "bbox": [
+      0.181,
+      0.164,
+      0.194,
+      0.109
+     ],
+     "critical": false
+    }
+   ]
+  },
+  {
+   "id": "surtunme",
+   "start_s": 4.733333333333333,
+   "end_s": 13.233333333333333,
+   "spoken_text": "Önce balonu saçına sürt. Sürtünürken saçtaki eksi yüklerin bir kısmı balona geçer. Buna sürtünme ile elektriklenme denir.",
+   "visual_goal": "Balon saça iner ve sağa sola sürtünür; saçtaki üç eksi yük sırayla sökülüp kavisle balona yapışır; balon kalkar, \"SÜRTÜNME İLE ELEKTRİKLENME\" etiketi yapışır.",
+   "focal_object": "sari-balon",
+   "before_state": "Saçta dört nötr yük çifti, balonda iki nötr çift; balon saçın üstünde.",
+   "semantic_action": "Balon saça iner ve sağa sola sürtünür; saçtaki üç eksi yük sırayla sökülüp kavisle balona yapışır; balon kalkar, \"SÜRTÜNME İLE ELEKTRİKLENME\" etiketi yapışır.",
+   "after_state": "Balonda fazladan üç eksi yük, saçta artılar baskın; üstte etiket.",
+   "composition": "Camgöbeği zemin, yakın plan kahverengi saç kubbesi ve telleri (yüz yok); üstte sarı balon",
+   "layout_signature": "surtunme-layout",
+   "caption_mode": "speech-aligned phrase captions, active word highlighted",
+   "story_anchor": "sari-balon-ve-yukler",
+   "narrative_phase": "setup",
+   "handoff_from_previous": "sari-balon -> sari-balon: önceki çekimin sonucu bu çekimin girdisi.",
+   "visible_consequence": "Balonda fazladan üç eksi yük, saçta artılar baskın; üstte etiket.",
+   "focal_bbox": [
+    0.157,
+    0.245,
+    0.685,
+    0.495
+   ],
+   "hook_event_visible": false,
+   "outcome_demonstrated": false,
+   "shot_family": "character_action",
+   "camera_scale": "extreme_close",
+   "visual_world": "Camgöbeği zemin, yakın plan kahverengi saç kubbesi ve telleri (yüz yok); üstte sarı balon",
+   "primary_actor_id": "sari-balon",
+   "keyframe_proof": {
+    "before": "Saçta dört nötr yük çifti, balonda iki nötr çift; balon saçın üstünde.",
+    "action": "Balon saça iner ve sağa sola sürtünür; saçtaki üç eksi yük sırayla sökülüp kavisle balona yapışır; balon kalkar, \"SÜRTÜNME İLE ELEKTRİKLENME\" etiketi yapışır.",
+    "after": "Balonda fazladan üç eksi yük, saçta artılar baskın; üstte etiket."
+   },
+   "proof_of_result": "Balonda fazladan üç eksi yük, saçta artılar baskın; üstte etiket.",
+   "transition_motive": "Duvardaki soru, yükün nereden geldiğine döner: balon saça sürtülür.",
+   "narration_cue_s": 4.84,
+   "reveal_frame": 13,
+   "settle_frame": 240,
+   "exit_frame": 254,
+   "motion_beats": [
+    {
+     "at_s": 4.84,
+     "end_s": 12.933,
+     "kind": "semantic",
+     "actor": "sari-balon",
+     "action": "Balon saça iner ve sağa sola sürtünür; saçtaki üç eksi yük sırayla sökülüp kavisle balona yapışır; balon kalkar, \"SÜRTÜNME İLE ELEKTRİKLENME\" etiketi yapışır.",
+     "meaning": "Balonda fazladan üç eksi yük, saçta artılar baskın; üstte etiket.",
+     "property_change": "Saçta dört nötr yük çifti, balonda iki nötr çift; balon saçın üstünde. -> Balonda fazladan üç eksi yük, saçta artılar baskın; üstte etiket."
+    }
+   ],
+   "text_elements": [
+    {
+     "text": "SÜRTÜNME İLE",
+     "role": "headline",
+     "font_px": 76,
+     "bbox": [
+      0.213,
+      0.129,
+      0.574,
+      0.044
+     ],
+     "critical": true
+    },
+    {
+     "text": "ELEKTRİKLENME",
+     "role": "headline",
+     "font_px": 88,
+     "bbox": [
+      0.14,
+      0.181,
+      0.72,
+      0.05
+     ],
+     "critical": true
+    }
+   ]
+  },
+  {
+   "id": "zit-ceker",
+   "start_s": 13.233333333333333,
+   "end_s": 20.533333333333335,
+   "spoken_text": "Artık balon eksi, saç artı yüklüdür. Saç telleri balona doğru uzanır, çünkü zıt yükler birbirini çeker.",
+   "visual_goal": "Balona büyük eksi, saça büyük artı rozeti yapışır; saç telleri uzayıp balona doğru eğilir; tepede bir artı ve bir eksi kayarak birbirine yapışır, \"ÇEKER\" etiketi gelir.",
+   "focal_object": "sac-telleri",
+   "before_state": "Balon eksi, saç artı yüklü; teller dik ve dağınık.",
+   "semantic_action": "Balona büyük eksi, saça büyük artı rozeti yapışır; saç telleri uzayıp balona doğru eğilir; tepede bir artı ve bir eksi kayarak birbirine yapışır, \"ÇEKER\" etiketi gelir.",
+   "after_state": "Teller balona yönelmiş; tepede yapışık artı-eksi çifti ve \"ÇEKER\".",
+   "composition": "Lacivert zemin, daha geniş çekim: altta saç tutamı, üstte yüklü balon; tepede iki büyük yük çıkartması",
+   "layout_signature": "zit-ceker-layout",
+   "caption_mode": "speech-aligned phrase captions, active word highlighted",
+   "story_anchor": "sari-balon-ve-yukler",
+   "narrative_phase": "explanation",
+   "handoff_from_previous": "sari-balon -> sac-telleri: önceki çekimin sonucu bu çekimin girdisi.",
+   "visible_consequence": "Teller balona yönelmiş; tepede yapışık artı-eksi çifti ve \"ÇEKER\".",
+   "focal_bbox": [
+    0.139,
+    0.135,
+    0.741,
+    0.625
+   ],
+   "hook_event_visible": false,
+   "outcome_demonstrated": false,
+   "shot_family": "technical_mechanism",
+   "camera_scale": "medium",
+   "visual_world": "Lacivert zemin, daha geniş çekim: altta saç tutamı, üstte yüklü balon; tepede iki büyük yük çıkartması",
+   "primary_actor_id": "sac-telleri",
+   "keyframe_proof": {
+    "before": "Balon eksi, saç artı yüklü; teller dik ve dağınık.",
+    "action": "Balona büyük eksi, saça büyük artı rozeti yapışır; saç telleri uzayıp balona doğru eğilir; tepede bir artı ve bir eksi kayarak birbirine yapışır, \"ÇEKER\" etiketi gelir.",
+    "after": "Teller balona yönelmiş; tepede yapışık artı-eksi çifti ve \"ÇEKER\"."
+   },
+   "proof_of_result": "Teller balona yönelmiş; tepede yapışık artı-eksi çifti ve \"ÇEKER\".",
+   "transition_motive": "Sürtünmenin sonucu (yüklü balon ve saç) aynı nesnelerle daha geniş ölçekte sürer.",
+   "narration_cue_s": 13.35,
+   "reveal_frame": 25,
+   "settle_frame": 203,
+   "exit_frame": 218,
+   "motion_beats": [
+    {
+     "at_s": 13.35,
+     "end_s": 20.233,
+     "kind": "semantic",
+     "actor": "sac-telleri",
+     "action": "Balona büyük eksi, saça büyük artı rozeti yapışır; saç telleri uzayıp balona doğru eğilir; tepede bir artı ve bir eksi kayarak birbirine yapışır, \"ÇEKER\" etiketi gelir.",
+     "meaning": "Teller balona yönelmiş; tepede yapışık artı-eksi çifti ve \"ÇEKER\".",
+     "property_change": "Balon eksi, saç artı yüklü; teller dik ve dağınık. -> Teller balona yönelmiş; tepede yapışık artı-eksi çifti ve \"ÇEKER\"."
+    }
+   ],
+   "text_elements": [
+    {
+     "text": "ÇEKER",
+     "role": "headline",
+     "font_px": 84,
+     "bbox": [
+      0.368,
+      0.21,
+      0.264,
+      0.048
+     ],
+     "critical": true
+    }
+   ]
+  },
+  {
+   "id": "ayni-iter",
+   "start_s": 20.533333333333335,
+   "end_s": 28.0,
+   "spoken_text": "Balonu uzaklaştırınca saç telleri birbirinden ayrılır. Hepsi artı yüklüdür ve aynı cins yükler birbirini iter.",
+   "visual_goal": "Balon yukarı uçup kadrajdan çıkar; teller yelpaze gibi birbirinden açılır, uçlarına artı yükler yapışır; sağ üstte iki artı yük çarpışıp birbirinden seker, \"İTER\" etiketi gelir.",
+   "focal_object": "sac-telleri",
+   "before_state": "Teller balona yönelmiş, balon tellerin üstünde.",
+   "semantic_action": "Balon yukarı uçup kadrajdan çıkar; teller yelpaze gibi birbirinden açılır, uçlarına artı yükler yapışır; sağ üstte iki artı yük çarpışıp birbirinden seker, \"İTER\" etiketi gelir.",
+   "after_state": "Kabarık, açılmış teller ve yan yana ÇEKER (artı-eksi) / İTER (artı-artı) kuralı.",
+   "composition": "Yeşil zemin, yakın plan saç telleri; tepede solda ÇEKER, sağda İTER karşılaştırması",
+   "layout_signature": "ayni-iter-layout",
+   "caption_mode": "speech-aligned phrase captions, active word highlighted",
+   "story_anchor": "sari-balon-ve-yukler",
+   "narrative_phase": "explanation",
+   "handoff_from_previous": "sac-telleri -> sac-telleri: önceki çekimin sonucu bu çekimin girdisi.",
+   "visible_consequence": "Kabarık, açılmış teller ve yan yana ÇEKER (artı-eksi) / İTER (artı-artı) kuralı.",
+   "focal_bbox": [
+    0.12,
+    0.13,
+    0.759,
+    0.552
+   ],
+   "hook_event_visible": false,
+   "outcome_demonstrated": false,
+   "shot_family": "comparison",
+   "camera_scale": "close",
+   "visual_world": "Yeşil zemin, yakın plan saç telleri; tepede solda ÇEKER, sağda İTER karşılaştırması",
+   "primary_actor_id": "sac-telleri",
+   "keyframe_proof": {
+    "before": "Teller balona yönelmiş, balon tellerin üstünde.",
+    "action": "Balon yukarı uçup kadrajdan çıkar; teller yelpaze gibi birbirinden açılır, uçlarına artı yükler yapışır; sağ üstte iki artı yük çarpışıp birbirinden seker, \"İTER\" etiketi gelir.",
+    "after": "Kabarık, açılmış teller ve yan yana ÇEKER (artı-eksi) / İTER (artı-artı) kuralı."
+   },
+   "proof_of_result": "Kabarık, açılmış teller ve yan yana ÇEKER (artı-eksi) / İTER (artı-artı) kuralı.",
+   "transition_motive": "Balon uzaklaşınca tellerin balona yönelişi yerini birbirinden kaçışa bırakır.",
+   "narration_cue_s": 20.66,
+   "reveal_frame": 5,
+   "settle_frame": 206,
+   "exit_frame": 223,
+   "motion_beats": [
+    {
+     "at_s": 20.66,
+     "end_s": 27.7,
+     "kind": "semantic",
+     "actor": "sac-telleri",
+     "action": "Balon yukarı uçup kadrajdan çıkar; teller yelpaze gibi birbirinden açılır, uçlarına artı yükler yapışır; sağ üstte iki artı yük çarpışıp birbirinden seker, \"İTER\" etiketi gelir.",
+     "meaning": "Kabarık, açılmış teller ve yan yana ÇEKER (artı-eksi) / İTER (artı-artı) kuralı.",
+     "property_change": "Teller balona yönelmiş, balon tellerin üstünde. -> Kabarık, açılmış teller ve yan yana ÇEKER (artı-eksi) / İTER (artı-artı) kuralı."
+    }
+   ],
+   "text_elements": [
+    {
+     "text": "ÇEKER",
+     "role": "headline",
+     "font_px": 64,
+     "bbox": [
+      0.131,
+      0.211,
+      0.201,
+      0.037
+     ],
+     "critical": true
+    },
+    {
+     "text": "İTER",
+     "role": "headline",
+     "font_px": 72,
+     "bbox": [
+      0.65,
+      0.209,
+      0.181,
+      0.041
+     ],
+     "critical": true
+    }
+   ]
+  },
+  {
+   "id": "duvara-tut",
+   "start_s": 28.0,
+   "end_s": 33.2,
+   "spoken_text": "Şimdi balonu duvara tut. Duvar nötrdür, ama nötr yüksüz demek değildir.",
+   "visual_goal": "Balon soldan süzülüp duvarın önünde durur; duvarda kesit penceresi açılıp altı artı-eksi çifti gösterir; \"NÖTR\" etiketi yapışır, altına \"YÜKSÜZ\" gelir ve yanına mercan çarpı damgası yapışır.",
+   "focal_object": "krem-tuglali-duvar",
+   "before_state": "Yüklü balon ekranın dışında, duvar düz.",
+   "semantic_action": "Balon soldan süzülüp duvarın önünde durur; duvarda kesit penceresi açılıp altı artı-eksi çifti gösterir; \"NÖTR\" etiketi yapışır, altına \"YÜKSÜZ\" gelir ve yanına mercan çarpı damgası yapışır.",
+   "after_state": "Duvar önünde balon; duvar \"NÖTR\", \"YÜKSÜZ\" çarpılı, kesitte eşit artı-eksi.",
+   "composition": "Okyanus mavisi zemin, sağda büyük tuğla duvar ve duvarda kesik çizgili bir kesit penceresi",
+   "layout_signature": "duvara-tut-layout",
+   "caption_mode": "speech-aligned phrase captions, active word highlighted",
+   "story_anchor": "sari-balon-ve-yukler",
+   "narrative_phase": "obstacle",
+   "handoff_from_previous": "sac-telleri -> krem-tuglali-duvar: önceki çekimin sonucu bu çekimin girdisi.",
+   "visible_consequence": "Duvar önünde balon; duvar \"NÖTR\", \"YÜKSÜZ\" çarpılı, kesitte eşit artı-eksi.",
+   "focal_bbox": [
+    0.148,
+    0.146,
+    0.852,
+    0.599
+   ],
+   "hook_event_visible": false,
+   "outcome_demonstrated": false,
+   "shot_family": "environment",
+   "camera_scale": "wide",
+   "visual_world": "Okyanus mavisi zemin, sağda büyük tuğla duvar ve duvarda kesik çizgili bir kesit penceresi",
+   "primary_actor_id": "krem-tuglali-duvar",
+   "keyframe_proof": {
+    "before": "Yüklü balon ekranın dışında, duvar düz.",
+    "action": "Balon soldan süzülüp duvarın önünde durur; duvarda kesit penceresi açılıp altı artı-eksi çifti gösterir; \"NÖTR\" etiketi yapışır, altına \"YÜKSÜZ\" gelir ve yanına mercan çarpı damgası yapışır.",
+    "after": "Duvar önünde balon; duvar \"NÖTR\", \"YÜKSÜZ\" çarpılı, kesitte eşit artı-eksi."
+   },
+   "proof_of_result": "Duvar önünde balon; duvar \"NÖTR\", \"YÜKSÜZ\" çarpılı, kesitte eşit artı-eksi.",
+   "transition_motive": "Yüklü balon, açılıştaki duvara geri götürülür.",
+   "narration_cue_s": 28.12,
+   "reveal_frame": 7,
+   "settle_frame": 140,
+   "exit_frame": 155,
+   "motion_beats": [
+    {
+     "at_s": 28.12,
+     "end_s": 32.9,
+     "kind": "semantic",
+     "actor": "krem-tuglali-duvar",
+     "action": "Balon soldan süzülüp duvarın önünde durur; duvarda kesit penceresi açılıp altı artı-eksi çifti gösterir; \"NÖTR\" etiketi yapışır, altına \"YÜKSÜZ\" gelir ve yanına mercan çarpı damgası yapışır.",
+     "meaning": "Duvar önünde balon; duvar \"NÖTR\", \"YÜKSÜZ\" çarpılı, kesitte eşit artı-eksi.",
+     "property_change": "Yüklü balon ekranın dışında, duvar düz. -> Duvar önünde balon; duvar \"NÖTR\", \"YÜKSÜZ\" çarpılı, kesitte eşit artı-eksi."
+    }
+   ],
+   "text_elements": [
+    {
+     "text": "NÖTR",
+     "role": "headline",
+     "font_px": 84,
+     "bbox": [
+      0.714,
+      0.179,
+      0.212,
+      0.048
+     ],
+     "critical": true
+    },
+    {
+     "text": "YÜKSÜZ",
+     "role": "support",
+     "font_px": 60,
+     "bbox": [
+      0.692,
+      0.282,
+      0.227,
+      0.034
+     ],
+     "critical": true
+    }
+   ]
+  },
+  {
+   "id": "terazi",
+   "start_s": 33.2,
+   "end_s": 36.333333333333336,
+   "spoken_text": "İçinde artı ve eksi yükler eşit sayıdadır.",
+   "visual_goal": "Sol kefeye beş artı yük düşer, terazi sola yatar; sağ kefeye beş eksi yük düşer, terazi dengeye döner; \"EŞİT\" ve onay yıldızı yapışır.",
+   "focal_object": "esit-kollu-terazi",
+   "before_state": "Boş kefeli terazi dengede.",
+   "semantic_action": "Sol kefeye beş artı yük düşer, terazi sola yatar; sağ kefeye beş eksi yük düşer, terazi dengeye döner; \"EŞİT\" ve onay yıldızı yapışır.",
+   "after_state": "Dengede terazi: beş artıya beş eksi, üstte \"EŞİT\".",
+   "composition": "Sarı zemin, ahşap eşit kollu terazi",
+   "layout_signature": "terazi-layout",
+   "caption_mode": "speech-aligned phrase captions, active word highlighted",
+   "story_anchor": "sari-balon-ve-yukler",
+   "narrative_phase": "obstacle",
+   "handoff_from_previous": "krem-tuglali-duvar -> esit-kollu-terazi: önceki çekimin sonucu bu çekimin girdisi.",
+   "visible_consequence": "Dengede terazi: beş artıya beş eksi, üstte \"EŞİT\".",
+   "focal_bbox": [
+    0.12,
+    0.13,
+    0.759,
+    0.562
+   ],
+   "hook_event_visible": false,
+   "outcome_demonstrated": false,
+   "shot_family": "metaphor",
+   "camera_scale": "medium",
+   "visual_world": "Sarı zemin, ahşap eşit kollu terazi",
+   "primary_actor_id": "esit-kollu-terazi",
+   "keyframe_proof": {
+    "before": "Boş kefeli terazi dengede.",
+    "action": "Sol kefeye beş artı yük düşer, terazi sola yatar; sağ kefeye beş eksi yük düşer, terazi dengeye döner; \"EŞİT\" ve onay yıldızı yapışır.",
+    "after": "Dengede terazi: beş artıya beş eksi, üstte \"EŞİT\"."
+   },
+   "proof_of_result": "Dengede terazi: beş artıya beş eksi, üstte \"EŞİT\".",
+   "transition_motive": "Duvardaki kesitte görülen çiftler sayıya döner: eşitlik terazide gösterilir.",
+   "narration_cue_s": 33.32,
+   "reveal_frame": 13,
+   "settle_frame": 73,
+   "exit_frame": 93,
+   "motion_beats": [
+    {
+     "at_s": 33.32,
+     "end_s": 36.033,
+     "kind": "semantic",
+     "actor": "esit-kollu-terazi",
+     "action": "Sol kefeye beş artı yük düşer, terazi sola yatar; sağ kefeye beş eksi yük düşer, terazi dengeye döner; \"EŞİT\" ve onay yıldızı yapışır.",
+     "meaning": "Dengede terazi: beş artıya beş eksi, üstte \"EŞİT\".",
+     "property_change": "Boş kefeli terazi dengede. -> Dengede terazi: beş artıya beş eksi, üstte \"EŞİT\"."
+    }
+   ],
+   "text_elements": [
+    {
+     "text": "EŞİT",
+     "role": "headline",
+     "font_px": 130,
+     "bbox": [
+      0.299,
+      0.135,
+      0.327,
+      0.074
+     ],
+     "critical": true
+    }
+   ]
+  },
+  {
+   "id": "kayma",
+   "start_s": 36.333333333333336,
+   "end_s": 43.86666666666667,
+   "spoken_text": "Balonun eksi yükleri, duvardaki eksi yükleri biraz geri iter. Duvarın balona bakan yüzünde artı yükler ağır basar.",
+   "visual_goal": "Balon kenarından küçük beyaz itme okları çıkar; her çiftte artı yerinde kalırken eksi, artının çevresinde dönüp balondan uzak tarafa kayar; duvarın balona bakan yüzü mercan ışıkla boyanır, ön sıradaki artılar büyür; \"ARTI AĞIR BASAR\" yapışır.",
+   "focal_object": "duvar-yuk-ciftleri",
+   "before_state": "Duvar içindeki çiftlerde eksiler rastgele yönlerde.",
+   "semantic_action": "Balon kenarından küçük beyaz itme okları çıkar; her çiftte artı yerinde kalırken eksi, artının çevresinde dönüp balondan uzak tarafa kayar; duvarın balona bakan yüzü mercan ışıkla boyanır, ön sıradaki artılar büyür; \"ARTI AĞIR BASAR\" yapışır.",
+   "after_state": "Bütün çiftlerde artı balona dönük, eksi geride; balona bakan yüz mercan.",
+   "composition": "Makro: solda dev sarı balon kenarı ve eksi yükleri, sağda duvarın içi (yalıtkan), dört sıra artı-eksi çifti",
+   "layout_signature": "kayma-layout",
+   "caption_mode": "speech-aligned phrase captions, active word highlighted",
+   "story_anchor": "sari-balon-ve-yukler",
+   "narrative_phase": "explanation",
+   "handoff_from_previous": "esit-kollu-terazi -> duvar-yuk-ciftleri: önceki çekimin sonucu bu çekimin girdisi.",
+   "visible_consequence": "Bütün çiftlerde artı balona dönük, eksi geride; balona bakan yüz mercan.",
+   "focal_bbox": [
+    0.0,
+    0.12,
+    1.0,
+    0.635
+   ],
+   "hook_event_visible": false,
+   "outcome_demonstrated": false,
+   "shot_family": "technical_mechanism",
+   "camera_scale": "extreme_close",
+   "visual_world": "Makro: solda dev sarı balon kenarı ve eksi yükleri, sağda duvarın içi (yalıtkan), dört sıra artı-eksi çifti",
+   "primary_actor_id": "duvar-yuk-ciftleri",
+   "keyframe_proof": {
+    "before": "Duvar içindeki çiftlerde eksiler rastgele yönlerde.",
+    "action": "Balon kenarından küçük beyaz itme okları çıkar; her çiftte artı yerinde kalırken eksi, artının çevresinde dönüp balondan uzak tarafa kayar; duvarın balona bakan yüzü mercan ışıkla boyanır, ön sıradaki artılar büyür; \"ARTI AĞIR BASAR\" yapışır.",
+    "after": "Bütün çiftlerde artı balona dönük, eksi geride; balona bakan yüz mercan."
+   },
+   "proof_of_result": "Bütün çiftlerde artı balona dönük, eksi geride; balona bakan yüz mercan.",
+   "transition_motive": "Duvar kesitinin içine girilir: terazideki eşit yükler yerinde kalır ama düzenleri değişir.",
+   "narration_cue_s": 36.46,
+   "reveal_frame": 59,
+   "settle_frame": 204,
+   "exit_frame": 225,
+   "motion_beats": [
+    {
+     "at_s": 36.46,
+     "end_s": 43.567,
+     "kind": "semantic",
+     "actor": "duvar-yuk-ciftleri",
+     "action": "Balon kenarından küçük beyaz itme okları çıkar; her çiftte artı yerinde kalırken eksi, artının çevresinde dönüp balondan uzak tarafa kayar; duvarın balona bakan yüzü mercan ışıkla boyanır, ön sıradaki artılar büyür; \"ARTI AĞIR BASAR\" yapışır.",
+     "meaning": "Bütün çiftlerde artı balona dönük, eksi geride; balona bakan yüz mercan.",
+     "property_change": "Duvar içindeki çiftlerde eksiler rastgele yönlerde. -> Bütün çiftlerde artı balona dönük, eksi geride; balona bakan yüz mercan."
+    }
+   ],
+   "text_elements": [
+    {
+     "text": "ARTI AĞIR BASAR",
+     "role": "headline",
+     "font_px": 66,
+     "bbox": [
+      0.262,
+      0.138,
+      0.623,
+      0.038
+     ],
+     "critical": true
+    }
+   ]
+  },
+  {
+   "id": "yakin",
+   "start_s": 43.86666666666667,
+   "end_s": 49.9,
+   "spoken_text": "Bu zıt yükler balona daha yakın olduğu için çekme, itmeyi yener ve balon duvara yapışır.",
+   "visual_goal": "YAKIN (yeşil) ve UZAK (beyaz) ölçü çizgileri çıkar; balondan sağa yeşil ÇEKME, sola beyaz İTME oku büyür; ÇEKME büyüyüp İTME küçülür; balon sağa kayar ve duvara \"şak\" diye yapışıp ezilir.",
+   "focal_object": "sari-balon",
+   "before_state": "Balon duvardan uzakta; duvar yüzünde artılar önde, eksiler geride.",
+   "semantic_action": "YAKIN (yeşil) ve UZAK (beyaz) ölçü çizgileri çıkar; balondan sağa yeşil ÇEKME, sola beyaz İTME oku büyür; ÇEKME büyüyüp İTME küçülür; balon sağa kayar ve duvara \"şak\" diye yapışıp ezilir.",
+   "after_state": "Balon duvara yapışık; tepede ÇEKME > İTME.",
+   "composition": "Turuncu zemin, sağda duvar yüzeyi (önde artılar, arkada eksiler), solda yüklü balon; çekme ve itme okları",
+   "layout_signature": "yakin-layout",
+   "caption_mode": "speech-aligned phrase captions, active word highlighted",
+   "story_anchor": "sari-balon-ve-yukler",
+   "narrative_phase": "intervention",
+   "handoff_from_previous": "duvar-yuk-ciftleri -> sari-balon: önceki çekimin sonucu bu çekimin girdisi.",
+   "visible_consequence": "Balon duvara yapışık; tepede ÇEKME > İTME.",
+   "focal_bbox": [
+    0.139,
+    0.12,
+    0.861,
+    0.552
+   ],
+   "hook_event_visible": false,
+   "outcome_demonstrated": false,
+   "shot_family": "comparison",
+   "camera_scale": "medium",
+   "visual_world": "Turuncu zemin, sağda duvar yüzeyi (önde artılar, arkada eksiler), solda yüklü balon; çekme ve itme okları",
+   "primary_actor_id": "sari-balon",
+   "keyframe_proof": {
+    "before": "Balon duvardan uzakta; duvar yüzünde artılar önde, eksiler geride.",
+    "action": "YAKIN (yeşil) ve UZAK (beyaz) ölçü çizgileri çıkar; balondan sağa yeşil ÇEKME, sola beyaz İTME oku büyür; ÇEKME büyüyüp İTME küçülür; balon sağa kayar ve duvara \"şak\" diye yapışıp ezilir.",
+    "after": "Balon duvara yapışık; tepede ÇEKME > İTME."
+   },
+   "proof_of_result": "Balon duvara yapışık; tepede ÇEKME > İTME.",
+   "transition_motive": "Makrodaki yük düzeni, balonun üstündeki iki kuvvete dönüşür.",
+   "narration_cue_s": 44.0,
+   "reveal_frame": 49,
+   "settle_frame": 156,
+   "exit_frame": 180,
+   "motion_beats": [
+    {
+     "at_s": 44.0,
+     "end_s": 49.6,
+     "kind": "semantic",
+     "actor": "sari-balon",
+     "action": "YAKIN (yeşil) ve UZAK (beyaz) ölçü çizgileri çıkar; balondan sağa yeşil ÇEKME, sola beyaz İTME oku büyür; ÇEKME büyüyüp İTME küçülür; balon sağa kayar ve duvara \"şak\" diye yapışıp ezilir.",
+     "meaning": "Balon duvara yapışık; tepede ÇEKME > İTME.",
+     "property_change": "Balon duvardan uzakta; duvar yüzünde artılar önde, eksiler geride. -> Balon duvara yapışık; tepede ÇEKME > İTME."
+    }
+   ],
+   "text_elements": [
+    {
+     "text": "ÇEKME",
+     "role": "headline",
+     "font_px": 96,
+     "bbox": [
+      0.127,
+      0.144,
+      0.302,
+      0.055
+     ],
+     "critical": true
+    },
+    {
+     "text": "İTME",
+     "role": "headline",
+     "font_px": 72,
+     "bbox": [
+      0.659,
+      0.151,
+      0.181,
+      0.041
+     ],
+     "critical": true
+    },
+    {
+     "text": "YAKIN",
+     "role": "support",
+     "font_px": 56,
+     "bbox": [
+      0.143,
+      0.567,
+      0.176,
+      0.032
+     ],
+     "critical": true
+    },
+    {
+     "text": "UZAK",
+     "role": "support",
+     "font_px": 56,
+     "bbox": [
+      0.161,
+      0.622,
+      0.141,
+      0.032
+     ],
+     "critical": true
+    }
+   ]
+  },
+  {
+   "id": "dusme",
+   "start_s": 49.9,
+   "end_s": 54.9,
+   "spoken_text": "Zamanla balondaki fazla eksi yük kaçar, çekim zayıflar ve balon düşer.",
+   "visual_goal": "Saatin akrebi döner; balondaki üç fazla eksi yük sırayla sökülüp yukarı uçar; yeşil çekim oku küçülüp kaybolur; balon kayar ve yere düşüp seker.",
+   "focal_object": "sari-balon",
+   "before_state": "Balon duvara yapışık, yeşil çekim oku duruyor.",
+   "semantic_action": "Saatin akrebi döner; balondaki üç fazla eksi yük sırayla sökülüp yukarı uçar; yeşil çekim oku küçülüp kaybolur; balon kayar ve yere düşüp seker.",
+   "after_state": "Balon yerde, duvarda yalnızca artılar; çekim oku yok.",
+   "composition": "Mavi zemin, duvar ve lacivert zemin kat; sol üstte çıkartma saat",
+   "layout_signature": "dusme-layout",
+   "caption_mode": "speech-aligned phrase captions, active word highlighted",
+   "story_anchor": "sari-balon-ve-yukler",
+   "narrative_phase": "intervention",
+   "handoff_from_previous": "sari-balon -> sari-balon: önceki çekimin sonucu bu çekimin girdisi.",
+   "visible_consequence": "Balon yerde, duvarda yalnızca artılar; çekim oku yok.",
+   "focal_bbox": [
+    0.13,
+    0.13,
+    0.87,
+    0.615
+   ],
+   "hook_event_visible": false,
+   "outcome_demonstrated": false,
+   "shot_family": "character_action",
+   "camera_scale": "wide",
+   "visual_world": "Mavi zemin, duvar ve lacivert zemin kat; sol üstte çıkartma saat",
+   "primary_actor_id": "sari-balon",
+   "keyframe_proof": {
+    "before": "Balon duvara yapışık, yeşil çekim oku duruyor.",
+    "action": "Saatin akrebi döner; balondaki üç fazla eksi yük sırayla sökülüp yukarı uçar; yeşil çekim oku küçülüp kaybolur; balon kayar ve yere düşüp seker.",
+    "after": "Balon yerde, duvarda yalnızca artılar; çekim oku yok."
+   },
+   "proof_of_result": "Balon yerde, duvarda yalnızca artılar; çekim oku yok.",
+   "transition_motive": "Yapışma sonucunun tersi: yük kaçınca aynı balon düşer.",
+   "narration_cue_s": 50.03,
+   "reveal_frame": 34,
+   "settle_frame": 136,
+   "exit_frame": 149,
+   "motion_beats": [
+    {
+     "at_s": 50.03,
+     "end_s": 54.6,
+     "kind": "semantic",
+     "actor": "sari-balon",
+     "action": "Saatin akrebi döner; balondaki üç fazla eksi yük sırayla sökülüp yukarı uçar; yeşil çekim oku küçülüp kaybolur; balon kayar ve yere düşüp seker.",
+     "meaning": "Balon yerde, duvarda yalnızca artılar; çekim oku yok.",
+     "property_change": "Balon duvara yapışık, yeşil çekim oku duruyor. -> Balon yerde, duvarda yalnızca artılar; çekim oku yok."
+    }
+   ],
+   "text_elements": []
+  },
+  {
+   "id": "kural",
+   "start_s": 54.9,
+   "end_s": 58.43333333333333,
+   "spoken_text": "Kısacası yüklü bir cisim, nötr bir cismi de çeker.",
+   "visual_goal": "Balona \"YÜKLÜ\", masadaki parçalara \"NÖTR\" etiketi yapışır; balon biraz alçalır, kâğıt parçalarının çoğu sırayla kalkıp balonun altına yapışır.",
+   "focal_object": "kagit-parcalari",
+   "before_state": "Masada dağınık kâğıt parçaları, üstte balon.",
+   "semantic_action": "Balona \"YÜKLÜ\", masadaki parçalara \"NÖTR\" etiketi yapışır; balon biraz alçalır, kâğıt parçalarının çoğu sırayla kalkıp balonun altına yapışır.",
+   "after_state": "Kâğıt parçalarının çoğu balonun alt kenarında; masada birkaç parça ve NÖTR etiketi kalır.",
+   "composition": "Camgöbeği zemin, kuşbakışı ahşap masa ve renkli kâğıt parçaları; üstte yüklü balon",
+   "layout_signature": "kural-layout",
+   "caption_mode": "speech-aligned phrase captions, active word highlighted",
+   "story_anchor": "sari-balon-ve-yukler",
+   "narrative_phase": "payoff",
+   "handoff_from_previous": "sari-balon -> kagit-parcalari: önceki çekimin sonucu bu çekimin girdisi.",
+   "visible_consequence": "Kâğıt parçalarının çoğu balonun alt kenarında; masada birkaç parça ve NÖTR etiketi kalır.",
+   "focal_bbox": [
+    0.083,
+    0.13,
+    0.833,
+    0.609
+   ],
+   "hook_event_visible": false,
+   "outcome_demonstrated": false,
+   "shot_family": "technical_mechanism",
+   "camera_scale": "top_down",
+   "visual_world": "Camgöbeği zemin, kuşbakışı ahşap masa ve renkli kâğıt parçaları; üstte yüklü balon",
+   "primary_actor_id": "kagit-parcalari",
+   "keyframe_proof": {
+    "before": "Masada dağınık kâğıt parçaları, üstte balon.",
+    "action": "Balona \"YÜKLÜ\", masadaki parçalara \"NÖTR\" etiketi yapışır; balon biraz alçalır, kâğıt parçalarının çoğu sırayla kalkıp balonun altına yapışır.",
+    "after": "Kâğıt parçalarının çoğu balonun alt kenarında; masada birkaç parça ve NÖTR etiketi kalır."
+   },
+   "proof_of_result": "Kâğıt parçalarının çoğu balonun alt kenarında; masada birkaç parça ve NÖTR etiketi kalır.",
+   "transition_motive": "Duvardaki kural genellenir: aynı balon başka nötr cisimleri de çeker.",
+   "narration_cue_s": 55.01,
+   "reveal_frame": 20,
+   "settle_frame": 93,
+   "exit_frame": 105,
+   "motion_beats": [
+    {
+     "at_s": 55.01,
+     "end_s": 58.133,
+     "kind": "semantic",
+     "actor": "kagit-parcalari",
+     "action": "Balona \"YÜKLÜ\", masadaki parçalara \"NÖTR\" etiketi yapışır; balon biraz alçalır, kâğıt parçalarının çoğu sırayla kalkıp balonun altına yapışır.",
+     "meaning": "Kâğıt parçalarının çoğu balonun alt kenarında; masada birkaç parça ve NÖTR etiketi kalır.",
+     "property_change": "Masada dağınık kâğıt parçaları, üstte balon. -> Kâğıt parçalarının çoğu balonun alt kenarında; masada birkaç parça ve NÖTR etiketi kalır."
+    }
+   ],
+   "text_elements": [
+    {
+     "text": "YÜKLÜ",
+     "role": "support",
+     "font_px": 60,
+     "bbox": [
+      0.105,
+      0.155,
+      0.189,
+      0.034
+     ],
+     "critical": true
+    },
+    {
+     "text": "NÖTR",
+     "role": "support",
+     "font_px": 60,
+     "bbox": [
+      0.443,
+      0.696,
+      0.151,
+      0.034
+     ],
+     "critical": true
+    }
+   ]
+  },
+  {
+   "id": "kapanis",
+   "start_s": 58.43333333333333,
+   "end_s": 63.13333333333333,
+   "spoken_text": "Balonu duvarda tutan şey yapıştırıcı değil, elektrik yükleridir.",
+   "visual_goal": "Yapıştırıcı tüpü yapışır ve ucuna mercan çarpı damgası yapışır; duvarın balona bakan yüzüne artı yükler yapışır; \"ELEKTRİK YÜKLERİ\" ve onay yıldızı gelir.",
+   "focal_object": "sari-balon",
+   "before_state": "Balon duvara yapışır.",
+   "semantic_action": "Yapıştırıcı tüpü yapışır ve ucuna mercan çarpı damgası yapışır; duvarın balona bakan yüzüne artı yükler yapışır; \"ELEKTRİK YÜKLERİ\" ve onay yıldızı gelir.",
+   "after_state": "Duvara yapışık balon, çarpılı tüp, artı-eksi yan yana ve \"ELEKTRİK YÜKLERİ\".",
+   "composition": "Yeşil zemin, duvar ve ona yapışık balon; altta yapıştırıcı tüpü",
+   "layout_signature": "kapanis-layout",
+   "caption_mode": "speech-aligned phrase captions, active word highlighted",
+   "story_anchor": "sari-balon-ve-yukler",
+   "narrative_phase": "payoff",
+   "handoff_from_previous": "kagit-parcalari -> sari-balon: önceki çekimin sonucu bu çekimin girdisi.",
+   "visible_consequence": "Duvara yapışık balon, çarpılı tüp, artı-eksi yan yana ve \"ELEKTRİK YÜKLERİ\".",
+   "focal_bbox": [
+    0.13,
+    0.13,
+    0.87,
+    0.573
+   ],
+   "hook_event_visible": false,
+   "outcome_demonstrated": true,
+   "shot_family": "payoff",
+   "camera_scale": "medium",
+   "visual_world": "Yeşil zemin, duvar ve ona yapışık balon; altta yapıştırıcı tüpü",
+   "primary_actor_id": "sari-balon",
+   "keyframe_proof": {
+    "before": "Balon duvara yapışır.",
+    "action": "Yapıştırıcı tüpü yapışır ve ucuna mercan çarpı damgası yapışır; duvarın balona bakan yüzüne artı yükler yapışır; \"ELEKTRİK YÜKLERİ\" ve onay yıldızı gelir.",
+    "after": "Duvara yapışık balon, çarpılı tüp, artı-eksi yan yana ve \"ELEKTRİK YÜKLERİ\"."
+   },
+   "proof_of_result": "Duvara yapışık balon, çarpılı tüp, artı-eksi yan yana ve \"ELEKTRİK YÜKLERİ\".",
+   "transition_motive": "Açılıştaki soru (neden yapışıyor) aynı balon-duvar kadrajında cevaplanır.",
+   "narration_cue_s": 58.56,
+   "reveal_frame": 4,
+   "settle_frame": 112,
+   "exit_frame": 140,
+   "motion_beats": [
+    {
+     "at_s": 58.56,
+     "end_s": 62.833,
+     "kind": "semantic",
+     "actor": "sari-balon",
+     "action": "Yapıştırıcı tüpü yapışır ve ucuna mercan çarpı damgası yapışır; duvarın balona bakan yüzüne artı yükler yapışır; \"ELEKTRİK YÜKLERİ\" ve onay yıldızı gelir.",
+     "meaning": "Duvara yapışık balon, çarpılı tüp, artı-eksi yan yana ve \"ELEKTRİK YÜKLERİ\".",
+     "property_change": "Balon duvara yapışır. -> Duvara yapışık balon, çarpılı tüp, artı-eksi yan yana ve \"ELEKTRİK YÜKLERİ\"."
+    }
+   ],
+   "text_elements": [
+    {
+     "text": "ELEKTRİK YÜKLERİ",
+     "role": "headline",
+     "font_px": 72,
+     "bbox": [
+      0.137,
+      0.151,
+      0.725,
+      0.041
+     ],
+     "critical": true
+    },
+    {
+     "text": "YAPIŞTIRICI",
+     "role": "support",
+     "font_px": 46,
+     "bbox": [
+      0.139,
+      0.628,
+      0.333,
+      0.031
+     ],
+     "critical": false
+    }
+   ]
+  }
+ ]
+}

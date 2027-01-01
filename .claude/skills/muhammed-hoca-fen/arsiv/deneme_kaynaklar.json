@@ -1,0 +1,79 @@
+{
+ "aciklama": "MEBİ Türkiye geneli LGS denemeleri, sayısal bölüm (hazırlayan: Temel Eğitim Genel Müdürlüğü; LGS'yi ve örnek soruları hazırlayan ÖDSGM değil). Her denemede 20 fen bilimleri sorusu var; denemeler müfredat sırasını izler. Kimlik: <sezon>_D<no>. Sezon Eylül–Haziran. Takvim MEBİ'nin 2026–2027 LGS deneme takvimi PDF'inden (https://ogm-large-cdn.eba.gov.tr/mebi/popup/mebi-lgs-deneme-takvimi_.pdf). Denemeler haftanın ilk 3 günü okul yöneticilerine, son 4 günü öğrencilere açılır; cevap anahtarı hafta bitince görünür. 'bilinen': yapıldığı bilinen ama herkese açık resmî kopyası bulunamamış denemeler.",
+ "sezonlar": {
+  "2026-2027": {
+   "kaynak": "https://ogm-large-cdn.eba.gov.tr/mebi/popup/mebi-lgs-deneme-takvimi_.pdf",
+   "takvim": [
+    {
+     "no": 1,
+     "baslangic": "2026-11-02",
+     "bitis": "2026-11-08"
+    },
+    {
+     "no": 2,
+     "baslangic": "2026-12-07",
+     "bitis": "2026-12-13"
+    },
+    {
+     "no": 3,
+     "baslangic": "2027-01-11",
+     "bitis": "2027-01-17"
+    },
+    {
+     "no": 4,
+     "baslangic": "2027-02-15",
+     "bitis": "2027-02-21"
+    },
+    {
+     "no": 5,
+     "baslangic": "2027-03-01",
+     "bitis": "2027-03-07"
+    },
+    {
+     "no": 6,
+     "baslangic": "2027-03-22",
+     "bitis": "2027-03-28"
+    },
+    {
+     "no": 7,
+     "baslangic": "2027-04-19",
+     "bitis": "2027-04-25"
+    },
+    {
+     "no": 8,
+     "baslangic": "2027-05-10",
+     "bitis": "2027-05-16"
+    },
+    {
+     "no": 9,
+     "baslangic": "2027-05-24",
+     "bitis": "2027-05-30"
+    },
+    {
+     "no": 10,
+     "baslangic": "2027-05-31",
+     "bitis": "2027-06-06"
+    }
+   ]
+  }
+ },
+ "kitapciklar": {},
+ "bilinen": [
+  {
+   "egitim_yili": "2026-2027",
+   "sira": 1,
+   "tarih": "2026-11-08",
+   "hedef_sinav": 2027,
+   "yer": "MEBİ",
+   "kaydedildi": "2026-12-20"
+  },
+  {
+   "egitim_yili": "2026-2027",
+   "sira": 2,
+   "tarih": "2026-12-13",
+   "hedef_sinav": 2027,
+   "yer": "MEBİ",
+   "kaydedildi": "2026-12-20"
+  }
+ ]
+}

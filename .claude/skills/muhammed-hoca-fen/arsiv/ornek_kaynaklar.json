@@ -1,0 +1,152 @@
+{
+ "aciklama": "MEB ÖDSGM LGS örnek soru kitapçıkları (sayısal bölüm). fen_sayfalar: ilk ve son fen sorusu sayfası; cevap_anahtari FEN 1–10 (anahtar sayfasındaki ikinci dizi). 2025-2026'dan itibaren kitapçıklar MEBİ'de (giriş gerekli) yayımlanıyor (mebi: true); il ÖDM ve okul siteleri (…meb.gov.tr, …meb.k12.tr) çoğu zaman herkese açık kopyalarını meb_iys_dosyalar altında yayımlar, url bu kopyayı gösterir. 'bilinen' listesi: yayımlandığı bilinen ama herkese açık resmî kopyası bulunamamış kitapçıklar.",
+ "kitapciklar": {
+  "2023-2024_1": {
+   "egitim_yili": "2023-2024",
+   "sira": 1,
+   "tarih": null,
+   "ay": "2023-11",
+   "hedef_sinav": 2024,
+   "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2023/11/ornek/say.pdf",
+   "mebi": false,
+   "soru_sayisi": 10,
+   "cevap_anahtari": "CDADCCADBA",
+   "fen_sayfalar": [
+    9,
+    15
+   ]
+  },
+  "2023-2024_2": {
+   "egitim_yili": "2023-2024",
+   "sira": 2,
+   "tarih": "2024-02-15",
+   "hedef_sinav": 2024,
+   "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2024/02/ornek/sayisal_1.pdf",
+   "mebi": false,
+   "soru_sayisi": 10,
+   "cevap_anahtari": "ACCABDBADC",
+   "fen_sayfalar": [
+    8,
+    14
+   ]
+  },
+  "2023-2024_3": {
+   "egitim_yili": "2023-2024",
+   "sira": 3,
+   "tarih": null,
+   "ay": "2024-04",
+   "hedef_sinav": 2024,
+   "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2024/04/ornek/say2.pdf",
+   "mebi": false,
+   "soru_sayisi": 10,
+   "cevap_anahtari": "DADCCBABCB",
+   "fen_sayfalar": [
+    8,
+    13
+   ]
+  },
+  "2024-2025_1": {
+   "egitim_yili": "2024-2025",
+   "sira": 1,
+   "tarih": "2024-11-18",
+   "hedef_sinav": 2025,
+   "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2024/11/ornek/say.pdf",
+   "mebi": false,
+   "soru_sayisi": 10,
+   "cevap_anahtari": "DABCDCABDC",
+   "ay": "2024-11",
+   "fen_sayfalar": [
+    8,
+    13
+   ]
+  },
+  "2024-2025_2": {
+   "egitim_yili": "2024-2025",
+   "sira": 2,
+   "tarih": "2025-02-10",
+   "hedef_sinav": 2025,
+   "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/02/ornek/sayisal.pdf",
+   "mebi": false,
+   "soru_sayisi": 10,
+   "cevap_anahtari": "BACBBDDADC",
+   "ay": "2025-02",
+   "fen_sayfalar": [
+    8,
+    13
+   ]
+  },
+  "2024-2025_3": {
+   "egitim_yili": "2024-2025",
+   "sira": 3,
+   "tarih": "2025-04-15",
+   "hedef_sinav": 2025,
+   "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/04/ornek/sayisall.pdf",
+   "mebi": false,
+   "soru_sayisi": 10,
+   "cevap_anahtari": "DABCBBACDC",
+   "ay": "2025-04",
+   "fen_sayfalar": [
+    8,
+    13
+   ]
+  },
+  "2025-2026_1": {
+   "egitim_yili": "2025-2026",
+   "sira": 1,
+   "tarih": "2025-11-30",
+   "ay": "2025-11",
+   "hedef_sinav": 2026,
+   "url": "https://rizeodm.meb.gov.tr/meb_iys_dosyalar/2025_11/30185006_lgssayisalkasim.pdf",
+   "mebi": true,
+   "soru_sayisi": 10,
+   "cevap_anahtari": "BDBCADCADB",
+   "not": "MEBİ kitapçığı; herkese açık kopya Rize ÖDM sitesinde (aynısı mebi.eba.gov.tr/upload/lgs-sample/pdf/lgs-sayisal-kasim.pdf).",
+   "fen_sayfalar": [
+    8,
+    12
+   ]
+  },
+  "2025-2026_2": {
+   "egitim_yili": "2025-2026",
+   "sira": 2,
+   "tarih": "2026-03-06",
+   "ay": "2026-03",
+   "hedef_sinav": 2026,
+   "url": "https://msyo.meb.k12.tr/meb_iys_dosyalar/61/02/727852/dosyalar/2026_03/69afeb298cb97929875623_MART_AYI_LGS_SAYISAL_%C3%96RNEK_SORULAR.pdf",
+   "mebi": true,
+   "soru_sayisi": 10,
+   "cevap_anahtari": "BCDCBDBAAD",
+   "not": "MEBİ kitapçığı (Mart); herkese açık kopya bir MEB okul sitesinde (meb.k12.tr).",
+   "fen_sayfalar": [
+    8,
+    13
+   ]
+  },
+  "2025-2026_3": {
+   "egitim_yili": "2025-2026",
+   "sira": 3,
+   "tarih": "2026-04-29",
+   "ay": "2026-04",
+   "hedef_sinav": 2026,
+   "url": "https://msyo.meb.k12.tr/meb_iys_dosyalar/61/02/727852/dosyalar/2026_04/69f3072bcb455821187340_Nisan_Say%C4%B1sal.pdf",
+   "mebi": true,
+   "soru_sayisi": 10,
+   "cevap_anahtari": "CDBABCBDAA",
+   "not": "MEBİ kitapçığı (Nisan); cevap anahtarı sondan bir önceki sayfada.",
+   "fen_sayfalar": [
+    8,
+    15
+   ]
+  }
+ },
+ "bilinen": [
+  {
+   "egitim_yili": "2026-2027",
+   "sira": 1,
+   "tarih": "2026-11-26",
+   "hedef_sinav": 2027,
+   "yer": "MEBİ",
+   "kaydedildi": "2026-12-19"
+  }
+ ]
+}

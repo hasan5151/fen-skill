@@ -1,0 +1,10 @@
+# Videolar: kelime hizalama (çevrimdışı Whisper), kare incelemesi
+faster-whisper==1.2.1
+numpy
+pillow
+certifi
+# Fasikül (muhammed-hoca-fen)
+sympy
+fonttools
+pypdf
+pypdfium2
